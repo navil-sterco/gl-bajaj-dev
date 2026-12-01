@@ -79,6 +79,13 @@
 .student-corner-clubs-anvitha-club-page .in_essence_section{padding-top:0;}
 .student-corner-clubs-anvitha-club-page .in_essence_section .flash-effect-2{margin-top:0;}
 
+.custom_link_btn{width:3rem; height:3rem; background:#fff; box-shadow: 0 4px 12px #00000026; position:relative; transition:all 0.2s ease-in-out; margin-left: auto; display:inline-block;}
+.custom_link_btn:before{content: ""; background-image: url(/images/home/slide_arrow_left.svg); background-position: center; background-repeat: no-repeat; width: 100%; height: 100%; position: absolute; top: 0; left: 0; transform: rotate(-180deg); background-size: 0.7rem;}
+.custom_link_btn.style2{background: var(--color-AE);}
+.custom_link_btn.style2:before{filter: brightness(0) invert(1);}
+.custom_link_btn.style2:hover{background-color: var(--color-64);}
+/* .custom_link_btn.gray{background: #eee; box-shadow: none;} */
+
 /* ── RESPONSIVE: convert to accordion on mobile ─────────── */
   @media (max-width: 768px) {
  .xtabs_nav { display: none; /* hide tab buttons */ }
@@ -2168,6 +2175,8 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .exam_pdfsec ul li a { display: flex; align-items: center; gap: 2rem; }
 .exam_pdfsec ul + a { color: var(--color-AE); font-weight: 600; font: var(--font-16); text-decoration: underline; font-weight: 600; }
 .exam_pdfsec ul + a:hover { color: var(--color-64); }
+.exam_pdfsec .cus-btn{color: var(--color-white); text-decoration: none;}
+.exam_pdfsec .cus-btn:hover{color: var(--color-white);}
 .exam_pdf_tite h4 { font: var(--font-21); margin-bottom: 4rem; font-weight: bold; }
 .examrules_table_wrap { padding-bottom: 5rem; }
 .examrules_table_wrap .exam_tabsec:not(:last-child) { margin-bottom: 8rem; }
@@ -2195,8 +2204,8 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .publication-top { padding-bottom: 0; }
 .anti-ragging .res_publication_ttl h4 { margin-bottom: 1.5rem; }
 .exam_info .exam_name  h5 { font: var(--font-18); padding-block: 3rem 2rem; font-weight: 600; }
-.exam_pdfsec ul li a { display: flex; align-items: center; gap: 2rem }
-.exam_pdf_tite h4 { font: var(--font-21); margin-bottom: 4rem; font-weight: bold; }
+.exam_pdfsec ul li a { display: flex; align-items: center; gap: 2rem; width: 100%;}
+.exam_pdf_tite h4 { font: var(--font-21); margin-bottom: 4rem; font-weight: bold;}
 /* ============= student-Research ========= */
 .top-student-research .tp_ov_pattern { padding-top: 3rem ; }
 /* .projects-table { padding-bottom: 0; }
@@ -2332,7 +2341,15 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .navrang_club { padding-bottom: 4rem; }
 .navrang_list li:nth-child(even) { padding-left: 8rem; }
 .navrang_list ul { display: grid; grid-template-columns: repeat(2, 1fr); row-gap:3.5rem; }
-.navrang_list ul li a { color: var(--color-89); border-bottom: 1px dashed var(--color-89); padding-bottom: 2rem; font: var(--font-18); font-weight: 600; display: block; }
+.navrang_list ul li a {     color: var(--color-89);
+    border-bottom: 1px dashed var(--color-89);
+    font: var(--font-18);
+    padding-bottom: 2rem;
+    font-weight: 600;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    height: 100%;}
 .navrang_list ul li a:hover { color: var(--color-black); }
 .apply_now { background-color: var(--color-AE); font: var(--font-16); font-weight: 600; color: var(--color-white); padding: 1.2rem 2.5rem; display: inline-block; }
 .admission_process .apply_now { margin-top: 3rem; }
