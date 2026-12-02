@@ -122,7 +122,7 @@ export default function PlacementClient({
                 {item?.package && (
                   <div className="place_pkg">
                     <h3 className="font36" data-aos="fade-up" data-aos-delay="800">
-                      Package ₹<strong>{item.package}</strong>
+                      Package ₹<strong>{item.package}<sup>LPA</sup></strong>
                     </h3>
                   </div>
                 )}
