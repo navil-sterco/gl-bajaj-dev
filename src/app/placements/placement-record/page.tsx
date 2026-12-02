@@ -6,21 +6,22 @@ import PageHeader from "@/src/components/layout/header/PageHeader";
 import { notFound } from "next/navigation";
 import { buildGlobalSchema } from "@/src/lib/schema/globalSchema";
 import { BASE_URL } from "@/src/config/config";
+import PlacementClient from "@/src/components/parser/PlacementClient";
 
 export async function generateMetadata() {
   return await getPageSEO(`placements/placement-record`);
 }
 
-export default async function DynamicSlugPage({
+export default async function PlacementRecordPage({
   searchParams
 }: {
   searchParams?:any
 }) {
   const resolvedSearchParams = await searchParams;
-  const [{data, error}, seoData, infoRes] = await Promise.all([
+  const [{data, error}, seoData, {data:placementData, error:placementError}] = await Promise.all([
     apiFetch(`cms/placement-record`),
     getPageSEO(`placements/placement-record`),
-    apiFetch("info"),
+    apiFetch("placement"),
   ]);
 
   if (error || !data?.status) {
@@ -34,6 +35,8 @@ export default async function DynamicSlugPage({
   if(expectedPath !== currentSlug){
     notFound();
   }
+
+  const batch_groups = placementData?.placement ?? [];
 
   const globalSchemaArgs = {
     canonicalUrl:seoData?.alternates?.canonical || BASE_URL || '',
@@ -75,7 +78,14 @@ export default async function DynamicSlugPage({
         />
       )}
       <PageHeader pathname={`/placements/placement-record`} data={data?.data} slug={'placement-record'} />
-      {data?.data?.sections?.length == 0 ? <ComingSoon /> : <ReactParserDynamic html={combinedHtml} searchParams={resolvedSearchParams}  pageName={seoData.title}/>}
+      {data?.data?.sections?.length == 0 ? <ComingSoon /> : (
+        <section className="placement_main">
+          <div className="container25">
+              <ReactParserDynamic html={combinedHtml} searchParams={resolvedSearchParams}  pageName={seoData.title}/>
+              <PlacementClient batchGroups={batch_groups} pageName={seoData.title} />
+          </div>
+      </section>
+      )}
     </>
   );
 }

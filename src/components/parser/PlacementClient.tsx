@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import AOS from "aos";
 import PaginationWrapper from "../common/pagination/PaginationWrapper";
+import { BASE_URL } from "@/src/config/config";
 
 export default function PlacementClient({
   batchGroups,
@@ -124,6 +125,7 @@ export default function PlacementClient({
         <PaginationWrapper
           currentPage={activeGroup?.pagination?.current_page ?? 1}
           totalPages={activeGroup?.pagination?.last_page ?? 1}
+          basePath={`${BASE_URL}placements/placement-record/${activeGroup?.batch}`}
         />
       </div>
     </div>
