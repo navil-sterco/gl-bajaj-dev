@@ -957,11 +957,11 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .home_about_glb_section .about_top { display: block; padding-left: 0; }
 .home_about_glb_section .row { display: block; margin: 0; }
 .home_about_glb_section { padding: 3.5rem 0 2rem; }
-.home_about_glb_section .about_top .desc { padding-right: 0; font: var(--font-12); }
+.home_about_glb_section .about_top .desc { padding-right: 0; font: var(--font-16); }
 .home_about_glb_section .about_top .more_btn { width: 3rem; height: 3rem; }
 .about_stats { margin-top: 4rem; margin-inline: -1rem; }
 .home_about_glb_section .about_stats .single_stat { width: 100%; height: auto; padding:2.5rem 3rem; }
-.home_about_glb_section .single_stat .title { font: var(--font-12); }
+/* .home_about_glb_section .single_stat .title { font: var(--font-12); } */
 .home_about_glb_section .single_stat .count { font: var(--font-36); letter-spacing: -1.8px; font-weight: 400; }
 .home_about_glb_section .thumbnail { margin-inline: -1rem; }
 .home_about_glb_section .thumbnail .icon { width: 4rem; height: 4rem; }
@@ -1219,11 +1219,11 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .home_about_glb_section .about_top { display: block; padding-left: 0; }
 .home_about_glb_section .row { display: block; margin: 0; }
 .home_about_glb_section { padding: 3.5rem 0 2rem; }
-.home_about_glb_section .about_top .desc { padding-right: 0; font: var(--font-12); }
+.home_about_glb_section .about_top .desc { padding-right: 0; font: var(--font-16); }
 .home_about_glb_section .about_top .more_btn { width: 3rem; height: 3rem; }
 .about_stats { margin-top: 4rem; margin-inline: -1rem; }
-.home_about_glb_section .about_stats .single_stat { width: 100%; height: auto; padding:2.5rem 3rem; }
-.home_about_glb_section .single_stat .title { font: var(--font-12); }
+.home_about_glb_section .about_stats .single_stat { width: 100%; height: auto; padding:2rem; }
+/* .home_about_glb_section .single_stat .title { font: var(--font-12); } */
 .home_about_glb_section .single_stat .count { font: var(--font-36); letter-spacing: -1.8px; font-weight: 400; }
 .home_about_glb_section .thumbnail { margin-inline: -1rem; }
 .home_about_glb_section .thumbnail .icon { width: 4rem; height: 4rem; }
@@ -1372,7 +1372,7 @@ main { overflow: hidden; }
 .contact-logo  img { margin: 0 auto; }
 .m-admission-helpline { padding: 2rem 1rem 0; }
 .conatct_svg img { min-width: 2rem; max-width: 2rem; }
-.others_mobile_menu { padding-bottom: 3rem; }
+.others_mobile_menu { padding-bottom: 7rem; }
 .left_content { position: relative; }
 .shaping_future_leader h5{ font: var(--font-28); letter-spacing: 0;}
 .examrules_section{padding-block:5rem;}
