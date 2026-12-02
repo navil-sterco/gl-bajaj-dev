@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { buildGlobalSchema } from "@/src/lib/schema/globalSchema";
 import { BASE_URL } from "@/src/config/config";
 import PlacementClient from "@/src/components/parser/PlacementClient";
+import type { PlacementApiResponse } from "@/src/types/placement";
 
 export async function generateMetadata() {
   return await getPageSEO(`placements/placement-record`);
@@ -15,16 +16,18 @@ export async function generateMetadata() {
 export default async function PlacementRecordPage({
   searchParams
 }: {
-  searchParams?:any
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const resolvedSearchParams = await searchParams;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
   const [{data, error}, seoData, {data:placementData, error:placementError}] = await Promise.all([
     apiFetch(`cms/placement-record`),
     getPageSEO(`placements/placement-record`),
     apiFetch("placement"),
   ]);
 
-  if (error || !data?.status) {
+  const placementResponse = placementData as PlacementApiResponse | null;
+
+  if (error || !data?.status || placementError || !placementResponse?.status) {
     notFound();
   }
 
@@ -36,7 +39,7 @@ export default async function PlacementRecordPage({
     notFound();
   }
 
-  const batch_groups = placementData?.placement ?? [];
+  const batch_groups = placementResponse.placement;
 
   const globalSchemaArgs = {
     canonicalUrl:seoData?.alternates?.canonical || BASE_URL || '',

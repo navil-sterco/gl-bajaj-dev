@@ -1,43 +1,53 @@
 import { apiFetch } from "@/src/lib/api";
-import ComingSoon from "@/src/components/common/comingSoon/ComingSoon";
-import ReactParserDynamic from "@/src/components/common/reactParser/ReactParserDynamic";
 import { getPageSEO } from "@/src/lib/seo";
 import PageHeader from "@/src/components/layout/header/PageHeader";
 import { notFound } from "next/navigation";
 import { buildGlobalSchema } from "@/src/lib/schema/globalSchema";
 import { BASE_URL } from "@/src/config/config";
 import PlacementClient from "@/src/components/parser/PlacementClient";
+import ReactParserDynamic from "@/src/components/common/reactParser/ReactParserDynamic";
+import type { PlacementApiResponse } from "@/src/types/placement";
 
 export async function generateMetadata() {
   return await getPageSEO(`placements/placement-record`);
 }
 
 export default async function PlacementRecordPagination({
-  searchParams,
   params
 }: {
-  searchParams?:any;
-  params:Promise<{ batch: string, page: string }>
+  params: Promise<{ batch: string; page: string }>;
 }) {
-  const resolvedSearchParams = await searchParams;
-  const resolvedParams = await params;
+  const { batch, page } = await params;
+  const pageNumber = Number(page);
 
-  const [{data, error}, seoData] = await Promise.all([
-    apiFetch(`cms/placement-record`),
-    getPageSEO(`placements/placement-record`),
-  ]);
-
-  if (error || !data?.status) {
+  if (!/^\d+$/.test(batch) || !Number.isSafeInteger(pageNumber) || pageNumber < 1) {
     notFound();
   }
 
-  const currentSlug = `placements/placement-record`;
-  
+  const [{ data, error }, seoData, { data: placementData, error: placementError }] = await Promise.all([
+    apiFetch(`cms/placement-record`),
+    getPageSEO(`placements/placement-record`),
+    apiFetch(`placement?page_${batch}=${pageNumber}`),
+  ]);
+
+  const placementResponse = placementData as PlacementApiResponse | null;
+
+  if (error || !data?.status || placementError || !placementResponse?.status) {
+    notFound();
+  }
+
   const pageData = data?.data;
-  // const expectedPath = pageData?.full_url.replace(/^\/+|\/+$/g, "");
-  // if(expectedPath !== currentSlug){
-  //   notFound();
-  // }
+  const batchGroups = placementResponse.placement;
+  const activeGroup = batchGroups.find(
+    (group) => String(group.batch) === batch
+  );
+
+  if (
+    !activeGroup ||
+    Number(activeGroup?.pagination?.current_page) !== pageNumber
+  ) {
+    notFound();
+  }
 
   const globalSchemaArgs = {
     canonicalUrl:seoData?.alternates?.canonical || BASE_URL || '',
@@ -58,6 +68,7 @@ export default async function PlacementRecordPagination({
   };
 
   const globalSchema = buildGlobalSchema(globalSchemaArgs);
+  const combinedHtml = Object.values(data?.data?.sections ?? {}).join("");
 
   return (
     <>
@@ -79,7 +90,12 @@ export default async function PlacementRecordPagination({
       <PageHeader pathname={`/placements/placement-record`} data={data?.data} slug={'placement-record'} />
       <section className="placement_main">
         <div className="container25">
-          <PlacementClient batchGroups={batch_groups} pageName={seoData.title} />
+          <ReactParserDynamic html={combinedHtml} pageName={seoData.title} />
+          <PlacementClient
+            batchGroups={batchGroups}
+            initialBatch={batch}
+            pageName={seoData.title}
+          />
         </div>
       </section>
     </>

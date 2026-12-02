@@ -1,17 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import AOS from "aos";
+import { useRouter } from "next/navigation";
 import PaginationWrapper from "../common/pagination/PaginationWrapper";
-import { BASE_URL } from "@/src/config/config";
+import type { PlacementBatch } from "@/src/types/placement";
 
 export default function PlacementClient({
   batchGroups,
   pageName,
+  initialBatch,
 }: {
-  batchGroups: any[];
+  batchGroups: PlacementBatch[];
   pageName: string;
+  initialBatch?: string;
 }) {
+  const router = useRouter();
+
   // Sort years descending so the latest is first
   const sortedGroups = useMemo(
     () =>
@@ -20,7 +25,7 @@ export default function PlacementClient({
   );
 
   const years = sortedGroups.map((g) => String(g.batch));
-  const [selectedYear, setSelectedYear] = useState<string>(years[0] ?? "");
+  const selectedYear = initialBatch ?? years[0] ?? "";
 
   const activeGroup = sortedGroups.find(
     (g) => String(g.batch) === selectedYear
@@ -53,7 +58,11 @@ export default function PlacementClient({
           <select
             className="placement_select"
             value={selectedYear}
-            onChange={(e) => setSelectedYear(e.target.value)}
+            onChange={(e) =>
+              router.push(
+                `/placements/placement-record/${e.target.value}/1`
+              )
+            }
             aria-label="Select batch year"
           >
             {years.map((year) => (
@@ -65,7 +74,7 @@ export default function PlacementClient({
         </div>
 
         <div className="placement_grid" key={selectedYear}>
-          {activeGroup?.placements?.map((item: any, idx: number) => (
+          {activeGroup?.placements?.map((item, idx) => (
             <div
               key={item?.id ?? idx}
               className="place_box relative"
@@ -125,7 +134,11 @@ export default function PlacementClient({
         <PaginationWrapper
           currentPage={activeGroup?.pagination?.current_page ?? 1}
           totalPages={activeGroup?.pagination?.last_page ?? 1}
-          basePath={`${BASE_URL}placements/placement-record/${activeGroup?.batch}`}
+          onPageChange={(page) =>
+            router.push(
+              `/placements/placement-record/${activeGroup?.batch}/${page}`
+            )
+          }
         />
       </div>
     </div>
