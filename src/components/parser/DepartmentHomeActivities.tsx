@@ -9,8 +9,19 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
+import { useEffect, useState } from "react";
 import { SkeletonGroup } from "../ui/Skeleton";
 import NoData from "../ui/NoData";
+
+interface DepartmentActivity {
+  id?: string | number;
+  image: string;
+  alt?: string;
+  heading?: string;
+  title?: string;
+  pdf?: string;
+  slug?: string;
+}
 
 const fetchDepartmentActivitiesData = async (slug: string) => {
   
@@ -22,18 +33,32 @@ const fetchDepartmentActivitiesData = async (slug: string) => {
 export default function DepartmentHomeActivities({ pageName }: { pageName: string }) {
   const pathname = usePathname();
   const slug = pathname.split("/").filter(Boolean).pop() ?? "";
+  const [visibleSlides, setVisibleSlides] = useState(1.2);
   const { data, isLoading } = useQuery({
     queryKey: ["department_home_activity", slug],
     queryFn: () => fetchDepartmentActivitiesData(slug),
   });
 
-  console.log('department home activyty ',data);
-
   const activitiesData = data?.department_activities_news ?? [];
 
+  useEffect(() => {
+    const updateVisibleSlides = () => {
+      if (window.innerWidth >= 1200) {
+        setVisibleSlides(4);
+      } else if (window.innerWidth >= 768) {
+        setVisibleSlides(2);
+      } else {
+        setVisibleSlides(1.2);
+      }
+    };
+
+    updateVisibleSlides();
+    window.addEventListener("resize", updateVisibleSlides);
+    return () => window.removeEventListener("resize", updateVisibleSlides);
+  }, []);
+
   const slideCount = activitiesData.length;
-  const maxSlidesPerView = 3;
-  const shouldLoop = slideCount > maxSlidesPerView;
+  const shouldLoop = slideCount > visibleSlides;
   const showNavigation = shouldLoop;
 
   if(isLoading){
@@ -55,13 +80,17 @@ export default function DepartmentHomeActivities({ pageName }: { pageName: strin
         768: { slidesPerView: 2, spaceBetween: 15 },
         1200: { slidesPerView: 4, spaceBetween: 30 },
       }}
-      navigation={{
-        nextEl: ".department_activities_next",
-        prevEl: ".department_activities_prev",
-      }}
+      navigation={
+        showNavigation
+          ? {
+              nextEl: ".department_activities_next",
+              prevEl: ".department_activities_prev",
+            }
+          : false
+      }
       className="activities_swiper"
     >
-      {activitiesData.map((item: any, idx: number) => (
+      {activitiesData.map((item: DepartmentActivity, idx: number) => (
         <SwiperSlide key={item?.id || idx}>
           <div className="activies_col">
             <figure className="flash-effect-2">

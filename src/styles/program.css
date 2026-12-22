@@ -590,7 +590,31 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .contact-heading h3 { font: var(--font-28); font-weight: 600; letter-spacing: 0; }
     .institute_faq_section .col-lg-9{ width: 100%;}
     .institute_faq_section { padding:5rem 0; }
-    .bottom_menus{ display: none;}
+    .bottom_menus { display: none; width: 100%; }
+    .bottom_menus.mobile_menu_open { display: block; }
+    .bottom_menus .container-fluid { padding-inline: 1.5rem; }
+    .bottom_menus .inner_nav {
+        display: block;
+        width: 100%;
+        padding-block: 1rem 1.5rem;
+    }
+    .bottom_menus .about_menu_links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0;
+    }
+    .bottom_menus .about_menu_links li {
+        width: 100%;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    .bottom_menus .about_menu_links li:last-child { border-bottom: 0; }
+    .bottom_menus .about_menu_links a {
+        display: block;
+        font: var(--font-16);
+        line-height: 1.4;
+    }
     .award-detail-text { padding-inline: 0; order: 2; }
     .award-detail-heading { margin-bottom: 4rem; }
     /* .award-detail-list1{ display: none;} */
