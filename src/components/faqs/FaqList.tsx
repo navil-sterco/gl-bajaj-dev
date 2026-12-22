@@ -7,7 +7,7 @@ export default function FaqList({
 }: {
   data: any;
 }) {
-    const [activeIndex, setActiveIndex] = useState<number | null>(null);
+    const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
 
   return (
