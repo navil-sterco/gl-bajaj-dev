@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { BASE_URL } from "@/src/config/config";
 import { scrollToHashWhenReady } from "@/src/lib/scrollToHash";
 
@@ -16,6 +15,7 @@ interface NavLinksProps {
   tabTitle?: string;
   pathname: string;
   parentSlug?:string;
+  onMobileLinkClick?: () => void;
 }
 
 const scrollToSection = (id: string) => {
@@ -23,7 +23,7 @@ const scrollToSection = (id: string) => {
   window.history.replaceState(null, "", window.location.pathname);
 };
 
-export default function NavLinks({ tabs, activeSlug, tabTitle, pathname, parentSlug }: NavLinksProps) {
+export default function NavLinks({ tabs, activeSlug, tabTitle, pathname, parentSlug, onMobileLinkClick }: NavLinksProps) {
   const buildHref = (item: Tab) => {
     return pathname.includes("department")
       ? `${BASE_URL}${parentSlug}/departments/${item.slug}`
@@ -34,6 +34,8 @@ export default function NavLinks({ tabs, activeSlug, tabTitle, pathname, parentS
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
+    onMobileLinkClick?.();
+
     // If href contains '#', extract the hash and scroll to section
     if (href.includes("#")) {
       const hash = href.split("#")[1];
