@@ -1116,6 +1116,12 @@
 .cus-tab .tabs ul{ border-bottom: 0;}
 .cus-tab .tabs ul li a{border-bottom: .1rem solid var(--color-92);}
 
+.dept_maingrid{
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.dept_maingrid .font24{font:var(--font-18); line-height: 2.4rem; font-weight: 600;}
+
  }
 
 
@@ -1346,6 +1352,7 @@
 .mentor-bx { padding: 2rem; }
 .supporting-btn{ padding: 1rem 2rem;}
 .about_menu_bar { top: 9rem; }
+.about_menu_bar { top: 0; }
 .search-page .about_menu_bar{top:0;}
 .fac_mainpdf .left>h5 { font: var(--font-24); margin-bottom: 2rem;}
 .fac_mainpdf .right>h5 { font: var(--font-24); margin-bottom: 2rem;}
