@@ -933,7 +933,8 @@
 .academic_list li a { font: var(--font-18); color: var(--color-89); font-weight: 600; line-height: 1.3; border-bottom: 1px dashed var(--color-89); padding-bottom: 1.5rem; margin-bottom: 2rem; display: inline-block; }
 .academic_list { display: grid; grid-template-columns: 33% 38.8%; gap: 28.9rem; }
 .peo_main .tabs_section { display: grid; gap: 6.2rem; grid-template-columns: 45.6% 50%; justify-content: center; padding-inline: 15rem 15rem; padding-block: 8rem 10rem; position: relative; overflow: hidden; }
-.peo_main .tab_content .acc-body { display: inherit; margin: 0; padding: 0; }
+.peo_main .tab_content .acc-body { display: none; margin: 0; padding: 0; }
+.peo_main .tab-content.active .acc-body{display:block;}
 .peo_main .tabs_section .tab-buttons { padding-left: 0; }
 .peo_main .tabs_section::before { background-color: var(--color-64); max-height: 42.1rem; bottom: 0; right: 0; }
 .peo_main .tabs_section .tab-btn.active { color: var(--color-white); }
