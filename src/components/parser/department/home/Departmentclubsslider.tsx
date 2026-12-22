@@ -87,8 +87,7 @@ export default function DepartmentClubsSlider({ clubs, pageName }: Props) {
           </div>
         </SwiperSlide>
       ))}
-
-      {showNavigation && (
+{showNavigation && (
         <div className="navigation_btn" data-aos="fade-up" data-aos-delay="200">
           <div className="prev-btn swiper_prev_custom department_home_clubs_prev">
             <img src="/images/icons/arrow.svg" alt="arrow" className="img-fluid" />
@@ -98,6 +97,9 @@ export default function DepartmentClubsSlider({ clubs, pageName }: Props) {
           </div>
         </div>
       )}
+      
     </Swiper>
+    
   );
 }
+
