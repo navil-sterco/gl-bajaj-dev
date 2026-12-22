@@ -225,7 +225,7 @@ export default function GalleryDetailPage({ gallery_data, slug }: { gallery_data
                             galleryItems.map((item, idx) => (
                                 <div
                                     key={`${item.src}-${idx}`}
-                                    className="gallery_details"
+                                    className={`gallery_details ${(item.type === 'video' || item.type === 'iframe') ? 'videobox' : ''}`}
                                     onClick={() => openGallery(idx)}
                                     style={{ cursor: 'pointer' }}
                                 >

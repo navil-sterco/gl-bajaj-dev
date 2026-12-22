@@ -59,7 +59,10 @@ export default function MainNews({
                   loading="lazy"
                 />
                 {data?.slug && (
-                  <Link className="strech_link" href={BASE_URL + 'happenings/' + slug + "/" + data.slug} />
+                  <Link
+                    className="strech_link"
+                    href={BASE_URL + "happenings/" + slug + "/" + data.slug}
+                  />
                 )}
               </figure>
             </div>
@@ -77,29 +80,35 @@ export default function MainNews({
               </div>
               <div className="news_content_outer">
                 <div className="news_cnt">
-                {data?.date && (
-                  <p className="date">
-                    {new Date(data.date).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </p>
-                )}
-                {data?.heading && 
-                  <h3>{data.heading}</h3>
-                }
-                {data?.description && <p>{data.description}</p>}
-                {data?.slug && (
-                  <Link href={BASE_URL + 'happenings/' + slug + "/" + data.slug}>
-                    <img
-                      src="/images/home/slide_arrow_right.svg"
-                      alt="arrow"
-                      className="img-fluid"
-                    />
-                  </Link>
-                )}
-              </div>
+                  {data?.date && (
+                    <p className="date">
+                      {new Date(data.date).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </p>
+                  )}
+                  <div className="title_desc">
+                    {data?.heading && <h3>{data.heading}</h3>}
+                    {data?.description && <p>{data.description}</p>}
+                    <Link className="streched_link"
+                        href={BASE_URL + "happenings/" + slug + "/" + data.slug}
+                      ></Link>
+                  </div>
+                  {data?.slug && (
+                    <Link
+                      href={BASE_URL + "happenings/" + slug + "/" + data.slug}
+                    >
+                      <img
+                        src="/images/home/slide_arrow_right.svg"
+                        alt="arrow"
+                        className="img-fluid"
+                      />
+                    </Link>
+                  )}
+                  
+                </div>
               </div>
             </div>
           </div>

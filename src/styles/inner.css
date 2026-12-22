@@ -8,10 +8,12 @@
 .xtab_btn.active { color: var(--color-black); }
 .xtab_panel.active { display: block; }
 
+.main-container{min-height: 49.6vh;}
+
 /* accordion header hidden on desktop */
   .xacc_header { display: none; }
 /* ========= search page ================= */
-.search_listing_section { padding:10rem 0; }
+.search_listing_section { padding:10rem 0;}
 .search_listing_section .search-heading { color: var(--color-92); letter-spacing: -.2px; margin-bottom: 40px; font-size: 22px; font-weight: 400; }
 .results-list { flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; display: flex; }
 .results-list .result-item { cursor: pointer; border-bottom: 1px dashed #ccc; justify-content: space-between; align-items: center; transition: background .2s; display: flex; }
@@ -300,7 +302,18 @@
 .news_right p { font: var(--font-16); color: var(--color-33); }
 .news_right a { margin-left: -1.5rem; display: inline-block; margin-top: 2rem; }
 .news_listing { padding-block: 2rem 12rem; }
-.front_news .news_cnt a { background-color: var(--color-white); justify-content: center; align-items: center; margin-left: 0rem; width: 4rem; height: 4rem; margin-top: 3rem; transition: all .3s; display: flex; box-shadow: 0 4px 12px #00000026; }
+.news_right .title_desc{position: relative;}
+.front_news .news_cnt .title_desc a{ background-color: transparent;box-shadow: none;width: 100%;height: 100%;}
+.front_news .news_cnt .title_desc a:hover{background-color: transparent;}
+.front_news .news_cnt:has(.title_desc a:hover) a:not(.title_desc a) {
+    background-color: var(--color-92);
+}
+
+.front_news .news_cnt:has(.title_desc a:hover) a:not(.title_desc a) img {
+    filter: brightness(0) invert(1);
+}
+
+.front_news .news_cnt  a { background-color: var(--color-white); justify-content: center; align-items: center; margin-left: 0rem; width: 4rem; height: 4rem; margin-top: 3rem; transition: all .3s; display: flex; box-shadow: 0 4px 12px #00000026; }
 .front_news .news_cnt a:hover { background-color: var(--color-92); }
 .front_news .news_cnt a:hover img { filter: brightness(0) invert(); }
 .news_list { display: grid; grid-template-columns: 40% auto; background-color: var(--color-F5); align-items: center; gap: 7.8rem; position: relative; margin: 2rem 0; }
@@ -332,7 +345,7 @@
 
 .news_details_grid.odd .news_details_cnt{text-align: left;}
 .news_details_gallery { margin-top:7rem; }
-.news_details_cnt p { font: var(--font-16); color: var(--color-33); margin-bottom: 2rem; }
+.news_details_cnt p { font: var(--font-16); color: var(--color-33); margin-bottom: 3rem; }
 .news_details_img { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; position: relative; }
 .news_details_img figure { position: relative; z-index: 9; }
 .news_details_img figure img{ width: 100%;}
@@ -474,6 +487,7 @@
 .gallery_tab button:first-child { margin-right: -0.1rem; }
 .news_details_cnt h2{ margin-bottom: 3rem;}
 .news_details_cnt h5{ margin-bottom: 3rem;}
+.videobox .flash-effect-2 > img:first-of-type {height: 25rem;object-fit: cover;}
 
 /* ==============HOD's Message page Start============= */
 .hod_section { padding-block: 8.2rem 11.6rem; }
@@ -616,7 +630,9 @@
 .shaping_future_Bx:hover figcaption span img { filter: brightness(0) invert(); }
 .shaping_future_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2rem; row-gap: 4.7rem; }
 /* ==============About GLBITM page Start============= */
-.the_institute_grid { display: grid; grid-template-columns: 36% auto; gap: 11rem; padding-top: 7.2rem; }
+.the_institute_grid { display: grid; grid-template-columns: 36% auto; gap: 11rem;
+     /* padding-top: 7.2rem;  */
+    }
 .about_section h2 { color: var(--color-92); font: var(--font-36); letter-spacing: -0.18rem; padding-right: 7rem; }
 .about_section { padding-block: 5rem; }
 .institute_cnt h3 { color: var(--color-64); font: var(--font-24); font-weight: 700; padding-block: 0 2rem; }
@@ -744,13 +760,14 @@
 .tab_content_left { padding-right: 11rem; }
 .tabs_section .tab-buttons { display: block; padding-left: 12rem; position: relative; z-index: 2; }
 .tabs_section .tab-btn:after { background-image: url(/images/icons/right-chevron1.png); position: absolute; top: 2.3rem; right: -2rem; height: 2rem; width: 2rem; content: ""; background-repeat: no-repeat; background-size: contain; }
-.tabs_section .tab-btn { padding: 1rem 2rem; border: none; font: var(--font-36); cursor: pointer; color: rgba(100, 60, 36, 0.5); background-color: transparent; display: block; line-height: 1.3; letter-spacing: -0.18rem; text-align: left; position: relative; }
+.tabs_section .tab-btn { padding: 1rem 2rem; border: none; font: var(--font-36); cursor: pointer; color: #ffffff80; background-color: transparent; display: block; line-height: 1.3; letter-spacing: -0.18rem; text-align: left; position: relative; }
 .tabs_section .tab-btn.active { color: var(--color-64); font-weight: 900; letter-spacing: 0; }
 .tabs_section .tab-content { display: none; }
 .tabs_section .tab-content.active { display: block;}
 .tab-content.active .acc-header{ background-color: var(--color-64); color: var(--color-white); border: 1px solid #ccc;}
 .tabs_section .acc-header { display: none; }
 .our_inspiration_section .arrow_btn1 { margin-left: 0; margin-top: 1rem; }
+.wipro-oracle-exe-center .tabs_section .tab-btn:after{ filter: brightness(0) invert();}
 
 @media (max-width: 768px) {
  .tabs_section .tab-buttons { display: none; }
@@ -1067,6 +1084,7 @@
 .admissions-refund-policy .res_publication { padding-block: 2rem 0rem; }
 .admissions-refund-policy .table-description { padding-block: 5rem 3rem; }
 .academics-programs-bachelor-of-computer-applications .peo-img{ display: none;}
+.dtl_of_cto{padding-top: 0;}
 
 
 
@@ -1479,8 +1497,8 @@
 .oth_topimg { padding-right: 11.48rem; margin-bottom: 2.8rem; }
 .oth_bottm_img { padding-left: 11.48rem; }
 .oth_ac_rgt h5 { margin-bottom: 4rem; font-weight: bold; }
-.oth_ac_rgt .custom_bullet li h6 { font-weight: 600; margin-bottom:0.5rem; line-height: 1.3; }
-.oth_ac_rgt .custom_bullet li { margin-block: 0 2rem; }
+.oth_ac_rgt .custom_bullet li h6 { font-weight: 600; margin-bottom:1rem; line-height: 1.3; }
+.oth_ac_rgt .custom_bullet li { margin-block: 0 4rem; }
 .oth_ac_rgt .custom_bullet li p { line-height: 2.4rem; }
 .other_activi_sec2 { padding-bottom: 10rem; }
 .other_activi_sec2  .trans_tb_box { padding-top: 4rem; }
@@ -1499,6 +1517,7 @@
 .psychology_counsellor { background-color: var(--color-F4); padding-block: 12.6rem 12.6rem; }
 .pys_counsiinfo ul li a:hover { color: var(--color-92); }
 .pysch_pattern { position: absolute; right: -12rem; bottom: 2.5rem; z-index: 1; }
+.other_acti_grid .oth_ac_rgt .custom_bullet li p{line-height: 1.5;}
 /* ============= Other Facilities End============= */
 /* ============= Campus Facilities Start============= */
 .acx_sec .acx_ttl { padding-block: 5rem 8.4rem; }
@@ -1709,7 +1728,9 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .value-education-sec2 .inner-iqac-function { padding-block: 10rem 15.2rem; }
 .value-education-sec2 .inner-iqac-function-grid { position: relative; }
 .value-education-sec2 .inner-iqac-function-Cnt p:first-of-type { font: var(--font-30); line-height: 1.4; }
-.value-education-sec2 .csr-design { bottom: -11rem; right: -7rem; }
+.inner-iqac-function-grid{padding-bottom: 8rem;}
+.value-education-sec2 .csr-design { bottom: -15rem; right: -7rem; }
+.value-education-sec2 .csr-design img{width: 80rem;}
 .value-education-sec2 .inner-iqac-function-grid .inner-iqac-function-Cnt { padding-right: 5rem; }
 .value-education-sec2 .inner-iqac-function-grid-2 { margin-top: 5rem; align-items: center; }
 .team-members-sec { margin-top: 10rem; }
@@ -1911,7 +1932,7 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .wipro-oracle-grid { display: grid; grid-template-columns: 42% auto; /* gap: 15rem; */ }
 .wipro-oracle-cnt { padding-right: 15rem; }
 .wipro-oracle-cnt h3 { font: var(--font-36); padding-block: 5rem; color: var(--color-92); }
-.wipro-oracle-exe-center .tabs_section::before { background-color: var(--color-AE); height: 42.1rem; right: 0; }
+.wipro-oracle-exe-center .tabs_section::before { background-color: var(--color-64); height: 42.1rem; right: 0; }
 .wipro-oracle-exe-center .tabs_section .tab-btn.active { color: var(--color-white); }
 .wipro-oracle-exe-center .tabs_section { display: grid; grid-template-columns: 45% 55%; margin-inline: 0.25rem; }
 .wipro-oracle-exe-center .tab_content .acc-body { grid-template-columns: 82.8% auto; position: absolute; margin-top: -2.9rem; padding: 0; margin-left: 10rem; }
@@ -2330,13 +2351,15 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .sports_facilities_section { margin-top:5rem; }
 .key_features_sup .csr-text-list { padding-top: 0; }
 .csr_para { padding-top:5rem; }
-.yourdost_section { margin-top: 0; border-bottom:1px solid #c085523b; border-top: 0; padding-block: 0 12rem; margin-bottom: 12rem; }
+.yourdost_section { margin-top: 0; border-bottom:1px solid #c085523b; border-top: 0; padding-block: 8rem 12rem; margin-bottom: 12rem; }
 .yourdost_section h4 { font-weight: 700; margin-bottom:3rem; }
 .text-black { color: var(--color-33)!important; }
 .institute_cnt h5 { margin-bottom: 3rem; }
 .or_cmit_right .pattern_img { margin-top:5rem; max-width: 70%; }
 .or_cmit_right h4 { font-weight: 700; }
-.key_feature_yourdost .csr-design { margin-top: -6rem; }
+.key_feature_yourdost .csr-design { margin-top: 1rem; right: 20rem;}
+.key_feature_yourdost .csr-design img{max-width: 77rem;}
+.key_feature_yourdost .csr-design1 img{max-width: 71rem;}
 .key_feature_yourdost .csr-text-list { margin-top: 3rem; }
 .csr-sec1.ieee_wrapper { padding-block: 12rem; }
 .indian_society { align-items: center; }
@@ -2901,6 +2924,7 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .student_corner_overview h2{ padding-bottom: 5rem;}
 .tp_acc_box{ padding-left: 5rem;}
 .tp_acc_box .accordion-item{ margin-top:1.5rem;}
+.tp_acc_box .accordion-item.active{padding-bottom: 2rem;}
 .tp_acc_box .accordion-header h3{font: var(--font-18); color: var(--color-33); margin: 0; font-weight: 600; line-height: 1.3;}
 .tp_acc_box .accordion-item.active .accordion-body{ padding:0rem 3.5rem 2rem;}
 .global-list-style  ul{ margin-bottom: 3rem;}
@@ -2913,6 +2937,7 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .stu_corner-div-main ul{ padding-top: 2rem;}
 .stu_corner-div-main ul li{ display: flex; gap: 2rem; justify-content: space-between; background-color: #f5f5f5; padding: 2.5rem; margin-top: 1.5rem; position: relative;}
 .stu_corner-div-main ul li figure img{ min-width: 1.8rem; margin-top: 0.5rem;}
+.center-of-excellence.ranking_section .media_grid_Bx{background-color: transparent;padding-block: 0 4rem;}
 
 @media (max-width: 768px) {
  .careerTabsX_nav { display: none; }
