@@ -1378,7 +1378,7 @@ main { overflow: hidden; }
 .examrules_section{padding-block:5rem;}
 .exam-system-page { padding-block: 5rem; }
 .examrules_table_wrap .exam_tabsec > h4{ padding-top:2rem;}
-.res_publication { padding-block: 5rem; }
+.res_publication { padding-block: 5rem 0; }
 .academics-examinations-evaluation .res_publication { padding-block: 5rem 3rem; }
 .academics-examinations-evaluation #cms-block-17pity1{ padding-bottom: 5rem;}
 .examrules_heading_wrap h4 { margin-bottom: 2rem; }
@@ -1441,9 +1441,9 @@ main { overflow: hidden; }
   .home_placement_info .placement,
   .home_placement_info .placement sup{color:var(--color-black)};
   .home_placement_info{margin:0;}  
-  .home_about_glb_section .video_grid {
-    margin-top: 6rem;
-}
+  .home_about_glb_section .video_grid {   margin-top: 6rem;}
+  .hod_section{padding-block: 5rem 0;}
+
 }
 
 
@@ -1506,6 +1506,7 @@ main { overflow: hidden; }
  .right_slider .slider_btns{ width: 7rem;}
  .home_courses_section .slider_btns{bottom: 10rem;}
  .sec_title .title48{ line-height: 1.2;}
+
 }
 
 
