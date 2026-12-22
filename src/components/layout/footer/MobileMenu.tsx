@@ -95,6 +95,11 @@ function MenuList({
                                 {item.title}
                             </Link>
                             <ul className={`submenu ${isOpen ? "open" : ""}`}>
+                                {item.slug && isDepartment(item.slug) && !isExternal && (
+        <li>
+            <Link href={href}>All {item.title ?? "Departments"}</Link>
+        </li>
+    )}
                                 <MenuList
                                     items={item.children}
                                     depth={depth + 1}
