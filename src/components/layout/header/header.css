@@ -243,7 +243,7 @@
     .site_nav > ul{ display: none;}
     .hamb_open{ display: none;}
     .h_r_award_Card:after{ display: none;}
-    .bottom_header .btn_head_menu{ padding-block: 3rem;}
+    .bottom_header .btn_head_menu{ padding-block: 2rem;}
     .site_brand{ padding-bottom: 0;}
     .site_brand .navbar-brand { width: 21.6rem;}
     .menu_bars .search_open { margin-right: 0; padding-right: 0; position: relative; border-left: 1px solid rgba(255, 255, 255, 0.3); padding-left: 2rem; }

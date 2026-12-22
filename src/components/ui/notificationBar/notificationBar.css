@@ -60,5 +60,7 @@
 }
 
 @media (max-width:992px){
-  .hero_nofi_card{ display: none;}
+  /* .hero_nofi_card{ display: none;} */
+  .hero_nofi_card{ padding: 1.5rem; display: block; }
+  .notifi_text{ padding-top: 1.5rem;}
 }

@@ -2,10 +2,66 @@
 .award-list .award-box { position: relative; }
 .award-box p { font: var(--font-18); color: var(--color-black); font-weight: 600; padding: 2rem; margin-bottom: 0; }
 
+.award-detail-img figure {
+    position: relative;
+    overflow: hidden;
+}
+
+.award-detail-img figure::after {
+    z-index: 2;
+    content: "";
+    background: linear-gradient(to right, #fff0 0%, #ffffff4d 100%);
+    width: 50%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -100%;
+    transform: skewX(-25deg);
+}
+
+.award-detail-img figure:hover::after {
+    animation: shine 0.8s ease-in-out;
+}
+
+.award-detail-img1 figure {
+    position: relative;
+    overflow: hidden;
+}
+
+.award-detail-img1 figure::after {
+    z-index: 2;
+    content: "";
+    background: linear-gradient(to right, #fff0 0%, #ffffff4d 100%);
+    width: 50%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -100%;
+    transform: skewX(-25deg);
+}
+
+.award-detail-img1 figure:hover::after {
+    animation: shine 0.8s ease-in-out;
+}
+
+@-webkit-keyframes shine {
+    100% {
+        left: 125%;
+    }
+}
+
+@keyframes shine {
+    100% {
+        left: 125%;
+    }
+}
+
 /* ======= START RESPONSIVE======== */
 
 @media (max-width:991px){
-    .award-list{ margin-top: 5rem;}
+    .award-list{ margin-top: 5rem; gap: 5rem;}
     .award-box p{ line-height: 1.4;}
     .award-box p{ padding: 2rem 0;}
 }
