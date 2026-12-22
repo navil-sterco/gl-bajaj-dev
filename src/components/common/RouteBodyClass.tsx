@@ -6,17 +6,23 @@ export default function RouteBodyClass(){
     const pathname = usePathname();
 
     useEffect(()=>{
-        let routeClass = pathname == '/' ? 'homepage' :pathname.split('/').filter(Boolean).join("-")
+        const routeClass = pathname == '/' ? 'homepage' : pathname.split('/').filter(Boolean).join("-")
         .toLowerCase()
         .replace(/[^a-z0-9_-]/g, "-")
         .replace(/-+/g, "-")
         .replace(/^-|-$/g, "") + '-page';
-        
 
-        if(!routeClass) return;
-        document.body.classList.add(routeClass);
+        const isDepartmentPage = pathname === "/academics/departments" ||
+            pathname.startsWith("/academics/departments/");
+        const classes = routeClass
+            ? [routeClass, ...(isDepartmentPage ? ["department-page"] : [])]
+            : isDepartmentPage
+                ? ["department-page"]
+                : [];
 
-        return()=>document.body.classList.remove(routeClass);
+        classes.forEach((className) => document.body.classList.add(className));
+
+        return () => classes.forEach((className) => document.body.classList.remove(className));
     }, [pathname])
 
     return null;

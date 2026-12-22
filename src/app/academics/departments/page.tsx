@@ -5,8 +5,18 @@ import { apiFetch } from "@/src/lib/api";
 import Image from "next/image";
 import Link from "next/link";
 import "@/src/styles/inner.css";
+import "@/src/styles/responsive1.css";
+import "@/src/styles/responsive.css";
+import "@/src/styles/program.css";
+import "@/src/styles/parser.css";
 import { getPageSEO } from "@/src/lib/seo";
 import { buildGlobalSchema } from "@/src/lib/schema/globalSchema";
+
+interface DepartmentItem {
+  name: string;
+  slug: string;
+  image?: string;
+}
 
 export async function generateMetadata() {
   return await getPageSEO("academics/departments");
@@ -82,7 +92,7 @@ const globalSchema = buildGlobalSchema(globalSchemaArgs);
           <div className="container25">
             <div className="dept_maingrid">
               {departmentData?.data &&
-                departmentData.data.map((item: any, idx: number) => (
+                departmentData.data.map((item: DepartmentItem, idx: number) => (
                   <div key={idx} className="dept_gbox relative">
                     <figure>
                       <Image
