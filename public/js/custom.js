@@ -640,53 +640,53 @@
       },
     });
 
-    createSwiper(".courses_slider_wrapper", {
-      slidesPerView: 6,
-      spaceBetween: 0,
-      loop: true,
+    // createSwiper(".courses_slider_wrapper", {
+    //   slidesPerView: 6,
+    //   spaceBetween: 0,
+    //   loop: true,
 
-      autoplay: {
-        delay: 2000,
-        disableOnInteraction: false,
-      },
+    //   autoplay: {
+    //     delay: 2000,
+    //     disableOnInteraction: false,
+    //   },
 
-      navigation: {
-        nextEl: ".courses_header .next_swiper_btn",
-        prevEl: ".courses_header .prev_swiper_btn",
-      },
+    //   navigation: {
+    //     nextEl: ".courses_header .next_swiper_btn",
+    //     prevEl: ".courses_header .prev_swiper_btn",
+    //   },
 
-      breakpoints: {
-        0: {
-          slidesPerView: 2.5,
-          spaceBetween: 0,
-        },
+    //   breakpoints: {
+    //     0: {
+    //       slidesPerView: 2.5,
+    //       spaceBetween: 0,
+    //     },
 
-        480: {
-          slidesPerView: 3.5,
-          spaceBetween: 0,
-        },
+    //     480: {
+    //       slidesPerView: 3.5,
+    //       spaceBetween: 0,
+    //     },
 
-        768: {
-          slidesPerView: 4.3,
-          spaceBetween: 0,
-        },
+    //     768: {
+    //       slidesPerView: 4.3,
+    //       spaceBetween: 0,
+    //     },
 
-        992: {
-          slidesPerView: 5,
-          spaceBetween: 0,
-        },
+    //     992: {
+    //       slidesPerView: 5,
+    //       spaceBetween: 0,
+    //     },
 
-        1200: {
-          slidesPerView: 6,
-          spaceBetween: 0,
-        },
+    //     1200: {
+    //       slidesPerView: 6,
+    //       spaceBetween: 0,
+    //     },
 
-        1400: {
-          slidesPerView: 6,
-          spaceBetween:0,
-        },
-      },
-    });
+    //     1400: {
+    //       slidesPerView: 6,
+    //       spaceBetween:0,
+    //     },
+    //   },
+    // });
 
     createSwiper(".leadership_slider", {
       slidesPerView: 1.2,
@@ -774,6 +774,7 @@
       adaptiveCenteringThreshold: 2,
       autoplay: true,
       breakpoints: {
+        640: { slidesPerView: 1, spaceBetween: 20 },
         768: { slidesPerView: 2, spaceBetween: 20 },
         1200: { slidesPerView: 3, spaceBetween: 32 },
       },
@@ -1597,5 +1598,7 @@ tabButtons.forEach((button) => {
     initAll();
   }
 })
+
+
 
 ();

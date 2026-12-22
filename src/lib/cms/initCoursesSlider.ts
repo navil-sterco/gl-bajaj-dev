@@ -31,7 +31,7 @@ export async function InitCoursesSlider(root: HTMLElement): Promise<() => void> 
         autoplay: { delay: 2000, disableOnInteraction: false },
         navigation: nextEl && prevEl ? { nextEl, prevEl } : false,
         breakpoints: {
-          0: { slidesPerView: 2.5, spaceBetween: 0 },
+          0: { slidesPerView: 2, spaceBetween: 0 },
           480: { slidesPerView: 3.5, spaceBetween: 0 },
           768: { slidesPerView: 4.3, spaceBetween: 0 },
           992: { slidesPerView: 5, spaceBetween: 0 },

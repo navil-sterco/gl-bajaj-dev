@@ -37,7 +37,7 @@
 
 /* ========= search page ================= */
 /* ==== career page========== */
-.career_headings { display:flex; align-items: center;  margin-bottom: 2.5rem; gap: 3rem;}
+.career_headings { display:flex; align-items: center;  margin-bottom: 2.5rem; gap: 3rem; justify-content: space-between;}
 .career_headings figure{position: relative;}
 .career_headings h4 { margin-bottom: 0; }
 /* ==== career page========== */
@@ -81,7 +81,7 @@
 .department_projects1.no_slide:before{display:none;}
 .department_home_projects1.center-slides .swiper-wrapper{justify-content: center;}
 .department_home_projects1 .swiper-slide figure{cursor: pointer;}
-.department_home_projects1 .blanket-active figure{border: 4px solid #fff;}
+/* .department_home_projects1 .blanket-active figure{border: 4px solid #fff;} */
 
 
 .alumni-events .csr-sec3{margin-top: 7rem;}
@@ -320,7 +320,7 @@
 .newst_details_header { display: flex; align-items: center; }
 .newst_details_header date,
 .newst_details_header .date { font: var(--font-16); color: var(--color-33); border-right: 1px solid #eee; padding-right: 3rem; margin-right: 3rem; line-height: 0.8; margin-bottom:0; }
-.news_details h1 { color: var(--color-64); font: var(--font-36); letter-spacing: -0.18rem; padding-block: 3rem; border-bottom: 1px solid rgba(192, 133, 82, 0.5); }
+.news_details h1 { color: var(--color-64); font: var(--font-36); letter-spacing: -0.18rem; padding-block:0 3rem; border-bottom: 1px solid rgba(192, 133, 82, 0.5); }
 .department-page .news_details_grid { margin-bottom: 2.5rem; }
 .detail_section:not(:last-child){margin-bottom:5rem; border-bottom:1px solid #ccc; padding-bottom:5rem;}
 .news_details_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12.5rem; padding-block: 5rem 0rem; margin-right: -10rem; }
@@ -391,7 +391,7 @@
 .media_grid_Bx1{ position: relative;}
 .media_grid_Bx1:before { content: ""; background-color: var(--color-FE); width: 24.6rem; height: 1rem; position: absolute; top: 0; left: 3rem;}
 
-.media_grid_Bx1 figure img, .media_grid_Bx2 figure img { margin: 0 auto; max-width: 100%; margin: 0 auto; mix-blend-mode: multiply; }
+.media_grid_Bx1 figure img, .media_grid_Bx2 figure img { margin: 0 auto; max-width: 100%; margin: 0 auto; mix-blend-mode: multiply; height: 100%; }
 .academics-page .media_grid_Bx2 figure  { height:auto;}
 
 .student-corner-clubs .media_grid_Bx1 figure img { max-width: max-content; margin: 0 auto; max-height: 20rem; margin: 0 auto; mix-blend-mode: multiply; }
@@ -411,6 +411,8 @@
     .research-innovation-iic .media_coverage { padding-block: 5rem; }
     .student-corner-clubs .media_grid_Bx1 figure img { max-height:15rem; }    
     .about_breadcrumb p{ padding-block: 0.8rem;}
+    .media_grid_Bx1 figure img, .media_grid_Bx2 figure img { height:auto; }
+
 }
 
 /* ==============Notices & Announcements page Start============= */
@@ -527,7 +529,7 @@
 .inspiration_details p { margin-bottom: 0; }
 
 /* ==============Logo Philosophy page Start============= */
-.philosophy_section { padding-block: 8.2rem 13rem; }
+.philosophy_section { padding-block: 8.2rem 8rem; }
 .philosophy_grid { display: grid; grid-template-columns: 52% auto; gap: 12.3rem; align-items: flex-start; }
 .philosophy_section h2 { color: var(--color-64); font: var(--font-36); letter-spacing: -0.18rem; margin-bottom: 4rem; }
 .philosophy_left { position: relative; padding-bottom: 5rem; }
@@ -684,7 +686,7 @@
 .facilities_policy h2 { margin-bottom: 4rem; }
 .fac_policy_list { background-color: var(--color-F5); margin-top: 2rem; padding: 2.5rem 4rem; display: grid; grid-template-columns: 75% auto; justify-content: space-between; position: relative; transition: 0.5s; }
 .fac_policy_list:hover { background-color: var(--color-ed); }
-.fac_policy_list h5 { margin-bottom: 1rem; font: var(--font-16); font-weight: 600; color: var(--color-black); }
+.fac_policy_list h5 { margin-bottom: 0rem; font: var(--font-16); font-weight: 600; color: var(--color-black); }
 .fac_policy_right figure { text-align: center; }
 .fac_policy_right figure img { margin: 0 auto 0.7rem; }
 .pdf_box .fac_mainpdf { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.6rem; }
@@ -745,9 +747,11 @@
 .tabs_section .tab-btn { padding: 1rem 2rem; border: none; font: var(--font-36); cursor: pointer; color: rgba(100, 60, 36, 0.5); background-color: transparent; display: block; line-height: 1.3; letter-spacing: -0.18rem; text-align: left; position: relative; }
 .tabs_section .tab-btn.active { color: var(--color-64); font-weight: 900; letter-spacing: 0; }
 .tabs_section .tab-content { display: none; }
-.tabs_section .tab-content.active { display: block; }
+.tabs_section .tab-content.active { display: block;}
+.tab-content.active .acc-header{ background-color: var(--color-64); color: var(--color-white); border: 1px solid #ccc;}
 .tabs_section .acc-header { display: none; }
 .our_inspiration_section .arrow_btn1 { margin-left: 0; margin-top: 1rem; }
+
 @media (max-width: 768px) {
  .tabs_section .tab-buttons { display: none; }
 .tabs_section .tab-content { display: block; border-bottom: 1px solid #ddd; }
@@ -994,7 +998,7 @@
 .cse_research_main .resach_bgbox { position: relative; border-top: 1.1rem solid var(--color-FE); }
 .cse_research_main .resach_bgbox::before { content: ""; background-color: #1d1d1d; bottom: 0; left: 0; top: 0; width: 100%; position: absolute; z-index: -1; padding-bottom: 92rem; }
 .cse_research_main .resach_bgbox::after { background-image: url(/images/research_shap_01.png); width: 30.6rem; position: absolute; content: ""; background-repeat: repeat; z-index: 9; top: 0; left: 0; z-index: -1; height: 92rem; }
-.achivent_bgbox { background-color: var(--color-F4); padding-block: 9.3rem 7.2rem;}
+.achivent_bgbox { background-color: var(--color-F4); padding-block: 10rem 12rem;}
 .cabX_herobanner figure img{ width: 100%;}
 .achivent_bgbox .font24 { margin-bottom: 2rem; }
 .achivent_bgbox .title48 { color: var(--color-92); margin-bottom: 4rem; }
@@ -1061,7 +1065,7 @@
 .res_publication { padding-block: 10rem 0rem; }
 .res_publication:last-child { padding-bottom: 12rem; }
 .admissions-refund-policy .res_publication { padding-block: 2rem 0rem; }
-.admissions-refund-policy .table-description { padding-block: 10rem; }
+.admissions-refund-policy .table-description { padding-block: 5rem 3rem; }
 .academics-programs-bachelor-of-computer-applications .peo-img{ display: none;}
 
 
@@ -1224,7 +1228,7 @@
 .value_bgbox .val_grid { display: grid; grid-template-columns: 49% auto; gap: 6.8rem; }
 .val_grid .val_box { padding: 7.3rem 10rem 5.5rem 12.5rem; background-color: var(--color-white); margin-left: -12.5rem; }
 .val_grid .val_box h5 { font: var(--font-18); font-weight: 600; margin-bottom: 1.4rem; }
-.val_grid .val_box p { line-height: 2.4rem; }
+.val_grid .val_box p { line-height:1.4; }
 .val_grid .val_box p:not(:last-child) { margin-bottom: 2.3rem; }
 .value_bgbox .val_grid .valu_rgt figure { margin-top: -11rem; }
 .valu_addmin { padding-bottom: 10rem; }
@@ -1309,6 +1313,22 @@
 
 @media (max-width:1536px){
     .ats_thumbsec{max-width: 100rem;}
+    .peo_main .tabs_section{ grid-template-columns: 48% auto;}
+    .peo_main .tabs_section:after {
+    content: "";
+    z-index: -1;
+    background-color: #f5f5f5;
+    background-image: url(/images/peo_shape_bottom.png);
+    background-repeat: repeat;
+    width: 100%;
+    height: 20.4rem;
+    position: absolute;
+    top: 42rem;
+    left: 0rem;
+    right: 0;
+    background-size: contain;
+    right: 0;
+}
 
 }
 
@@ -1992,6 +2012,8 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
     .alumni-chapters .club_soci_bottom{grid-template-columns: 41% auto;padding-bottom: 5rem;}
     .alumni-chapters .con_infoclub{ padding-left: 20rem; }
     .csr-text-list1 { padding: 3rem 8rem 0 23rem; }
+    .value_bgbox:before{ left: -10rem; right: -10rem; width: auto;}
+    .value_bgbox:after{ right: -10rem;}
 }
 
 
@@ -2107,6 +2129,8 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 
 @media (max-width:1536px){
     .alumni_overview .teamX_card .teamX_img img { height: 36rem; }
+    .faculty_header .sort_by { max-width: 18rem; }
+
 }
 
 @media (max-width:991px){
@@ -2114,6 +2138,7 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
     .alumni-detail-content h3{ margin-bottom: 2rem;}
     .alumni-detail-grid-reverse .alumni-detail-content h3 { margin-bottom:2rem; }
     .alumni-detail-sec { padding-bottom: 5rem; }
+    .iqac-vission p { font: var(--font-16); }
 
 }
 
@@ -2232,6 +2257,7 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .exam_pdfsec ul li a { display: flex; align-items: center; gap: 2rem; }
 .exam_pdfsec ul + a { color: var(--color-AE); font-weight: 600; font: var(--font-16); text-decoration: underline; font-weight: 600; }
 .exam_pdfsec ul + a:hover { color: var(--color-64); }
+.academics-examinations-evaluation .exam_pdfsec ul + a{ color: var(--color-white); text-decoration: none;}
 .exam_pdfsec .cus-btn{color: var(--color-white); text-decoration: none;}
 .exam_pdfsec .cus-btn:hover{color: var(--color-white);}
 .exam_pdf_tite h4 { font: var(--font-21); margin-bottom: 4rem; font-weight: bold; }
@@ -2385,8 +2411,9 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .vvdn_grid { display: grid; grid-template-columns: 65% 39%; margin-top: 8rem; }
 .in_essence_section { padding-block: 10rem 5rem; }
 .in_essence_section blockquote { padding-bottom: 3rem; }
-.in_essence_section figure { margin-block: 8rem; }
+.in_essence_section figure:has(img) { margin-block: 8rem; }
 .in_essence_section figure:empty{ display: none;}
+.in_essence_section figure:empty{ margin-block: 0;}
 .in_essence_section figure:has(img[src=""]) { display: none; }
 .clubs_table .table-wrapper { box-shadow: none;}
 .objective_clubs { padding-right: 7.8rem; }
@@ -2601,7 +2628,7 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .gender_group>input { width: auto; }
 .genmainbox { display: flex; gap: 2.5rem; padding-top: 1rem; }
 .car_form_mainsec h5 { margin-bottom: 2rem; font-weight: 600; }
-.career_form h4 { margin-bottom: 2.5rem; }
+.career_form h4 { margin-bottom: 0rem; }
 .fm_gr_grid input[type="file"] { padding: 0; border: none; }
 .fm_gr_grid input[type="file"]::file-selector-button { background: var(--color-AE); color: #fff; border: none; padding: 1.5rem 2rem; cursor: pointer; border-radius: 0px; margin-right: 1.5rem; margin-left: 0rem; margin-top: 0rem; transition: all 0.5s; }
 .fm_gr_grid input[type="file"]:hover::file-selector-button { background-color: var(--color-64); }
@@ -2623,7 +2650,7 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .navrang_sec .philosophy_right { position: relative; background-color: #F5F5F5; padding: 8.2rem 3rem 10rem; margin-top: 4rem; }
 .navrang_sec  .philosophy_grid { display: grid; grid-template-columns: 52% auto; gap: 12.3rem; align-items: flex-start; align-items: center; }
 /* .philosophy_section.navrang_sec { padding-bottom: 0; } */
-.value-education-sec2.how-it-works-sec { padding-block: 10rem 0; margin: 0;}
+.value-education-sec2.how-it-works-sec { padding-block: 7rem 0; margin: 0;}
 .how-it-works-sec .inner-iqac-function-Cnt h3 { font: var(--font-24); font-weight: bold; color: #643C24; margin-bottom: 3rem; }
 .how-it-works-sec .inner-iqac-function-Cnt h4 { color: var(--color-92); font: var(--font-36); letter-spacing: -1.8px; margin-bottom: 4rem; font-weight: normal; }
 .how-it-works-sec .inner-iqac-function-Cnt p { font: var(--font-16); }
@@ -2657,13 +2684,17 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
     .testimonial_inner .extra_info{ margin-left: 0;}
     .testimonial_inner .desc_content .des { font: var(--font-18); line-height: 1.4; }
     .hod_right figure{ margin-top: 0;}
+    .admissions-refund-policy .res_publication { padding-block: 0; }
+    .table-description h2 { margin-bottom: 1rem; }
+    .ppolicy_accordion .ppolicy_header h3 { font: var(--font-16); gap: 3rem; font-weight: 400; }
+    .ppolicy_sec{ padding-bottom: 0;}
 }
 /* ============== blogs page listing ============= */
 .blog_right { display: flex; align-items: flex-end; padding-bottom: 3rem; }
 .blog_right .date { font: var(--font-16); margin-bottom: 3rem; display: block; }
 .blog_right blockquote { color: var(--color-92); padding-block: 3rem 2rem; letter-spacing: -0.18rem; }
 .blog_right p { padding-right: 2rem; }
-.blog_cnt a { margin-left: -1.6rem; display: inline-block; }
+.blog_cnt p + a { margin-left: -1.6rem; display: inline-block; }
 .blog_listing { padding-block: 4rem 10rem; }
 .blog_listing_grid { display: grid; grid-template-columns: 65% auto; gap: 7.4rem; align-items: flex-start; }
 .blog_listing_left { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.2rem; row-gap: 9.4rem; }
