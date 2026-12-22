@@ -1400,6 +1400,8 @@
 .about_menu_bar { top: 8.8rem; }
 .fac_mainpdf .left>h5 { font: var(--font-24); margin-bottom: 2rem;}
 .fac_mainpdf .right>h5 { font: var(--font-24); margin-bottom: 2rem;}
+.department-page .about_menu_bar{top: 9rem;}
+.department-page.academics-departments-page .about_menu_bar{top: 0;}
 .fac_policy_list{ margin-top: 0;}
 .fac_policy_left{ margin-bottom: 1.5rem;}
 .center_icu_logosec .icu_imgsec {max-width: 100%;}
