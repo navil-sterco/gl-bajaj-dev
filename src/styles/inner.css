@@ -19,6 +19,21 @@
 .results-list .result_link { align-items: center; width: 100%; padding: 2.5rem 2rem; display: flex; }
 .results-list .result_link .result-content { flex: 1; }
 .results-list .result-title { font: var(--font-20); color: #1a1a1a; letter-spacing: 0; flex: 1; font-weight: 400;}
+.results-list .result-description { font: var(--font-16); color: var(--color-33); margin-top: .8rem; }
+.results-list .result-arrow { width: 3.2rem; height: 3.2rem; flex: 0 0 3.2rem; margin-left: 2rem; }
+.results-list .result-arrow figure,
+.results-list .result-arrow img { width: 100%; height: 100%; }
+
+@media (max-width: 767px) {
+.search_listing_section { padding: 5rem 0 6rem; }
+.search_listing_section .search-heading { margin-bottom: 2.5rem; font-size: 2rem; line-height: 1.35; overflow-wrap: anywhere; }
+.results-list .result_link { min-width: 0; padding: 2rem 1.2rem; }
+.results-list .result_link .result-arrow img{width: 1.5rem; height: 1.5rem;}
+.results-list .result-title { font: var(--font-16); line-height: 1.4; overflow-wrap: anywhere; }
+.results-list .result-description { font: var(--font-14); line-height: 1.45; overflow-wrap: anywhere; }
+.results-list .result-arrow { width: 2.8rem; height: 2.8rem; flex-basis: 2.8rem; margin-left: 1.2rem; }
+.no-results { font: var(--font-16); line-height: 1.5; overflow-wrap: anywhere; }
+}
 
 /* ========= search page ================= */
 /* ==== career page========== */
