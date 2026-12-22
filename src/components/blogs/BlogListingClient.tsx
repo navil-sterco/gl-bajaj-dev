@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import PaginationWrapper from "@/src/components/common/pagination/PaginationWrapper";
 import { apiFetch } from "@/src/lib/api";
 import BlogGrid from "./BlogGrid";
@@ -56,7 +57,12 @@ export default function BlogListingClient({
   const [filters, setFilters] = useState(initialFilters);
   const [page, setPage] = useState(initialPage);
   const [loading, setLoading] = useState(false);
+  const [searchInput, setSearchInput] = useState(initialFilters.search ?? "");
   const requestId = useRef(0);
+
+  useEffect(() => {
+    setSearchInput(filters.search ?? "");
+  }, [filters.search]);
 
   useEffect(() => {
     const pendingFilters = sessionStorage.getItem(PENDING_BLOG_FILTERS_KEY);
@@ -122,12 +128,41 @@ export default function BlogListingClient({
 
   const recentBlogs:IRecentBlogs[]  = blogsData?.recentBlogs ?? [];
 
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    handleFiltersChange({
+      ...filters,
+      search: searchInput.trim(),
+    });
+  };
+
   return (
     <>
       {mainBlog && <BlogMain data={topBlog} slug="blogs" />}
 
       <section className="blog_listing" aria-busy={loading}>
         <div className="container25">
+          <form className="input-group blog_mobile_search" onSubmit={handleSearch} role="search">
+            <input
+              type="search"
+              className="form-control"
+              placeholder="Search"
+              aria-label="Search blogs"
+              value={searchInput}
+              onChange={(event) => setSearchInput(event.target.value)}
+            />
+            <button
+              className="btn btn-outline-secondary cursor-pointer"
+              type="submit"
+              aria-label="Submit blog search"
+            >
+              <img
+                src="/images/icons/search-icon.svg"
+                className="img-fluid"
+                alt=""
+              />
+            </button>
+          </form>
           <div className="blog_listing_grid">
             <div className="blog_listing_left">
               {loading && <p aria-live="polite">Loading blogs...</p>}

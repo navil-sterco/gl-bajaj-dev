@@ -42,6 +42,20 @@ type ApiResponse = {
   errors?: FieldErrors;
 };
 
+function normalizeFieldErrors(errors?: FieldErrors): FieldErrors {
+  const normalized: FieldErrors = {};
+
+  Object.entries(errors ?? {}).forEach(([field, value]) => {
+    normalized[field] = Array.isArray(value)
+      ? value
+      : typeof value === "string"
+        ? [value]
+        : [];
+  });
+
+  return normalized;
+}
+
 const INITIAL_FORM = (openingName: string): FormState => ({
   opening_name: openingName,
   first_name: "",
@@ -204,6 +218,17 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
     setErrorMessage("");
     setErrors({});
 
+    const email = form.email.trim();
+    if (!email) {
+      setErrors({ email: ["Email address is required."] });
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrors({ email: ["Please enter a valid email address."] });
+      return;
+    }
+
     if (!RECAPTCHA_SITE_KEY) {
       setErrorMessage("reCAPTCHA is not configured. Please contact support.");
       return;
@@ -221,7 +246,7 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
       const payload = new FormData();
 
       Object.entries(form).forEach(([key, value]) => {
-        payload.append(key, value);
+        payload.append(key, key === "email" ? value.trim() : value);
       });
 
       Object.entries(utm).forEach(([key, value]) => {
@@ -245,7 +270,7 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
 
       if (!response.ok || !result.success) {
         if (result.errors) {
-          setErrors(result.errors);
+          setErrors(normalizeFieldErrors(result.errors));
         }
         setErrorMessage(result.message || "Something went wrong while submitting form.");
         resetRecaptcha();
@@ -269,7 +294,7 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
   const getError = (field: keyof FormState | "file" | "recaptcha") => errors[field]?.[0];
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       
 
       <input type="hidden" name="opening_name" value={form.opening_name} />
@@ -480,11 +505,11 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
         </div>
       ) : null} */}
 
-      {/* {errorMessage ? (
+      {errorMessage ? (
         <div className="error_message">
           <p>{errorMessage}</p>
         </div>
-      ) : null} */}
+      ) : null}
       </div>
     </form>
   );

@@ -1068,6 +1068,28 @@
 .blog_listing_right{ padding-top: 4rem;}
 .blog_listing { padding-block: 4rem 5rem; }
 .blog_listing_right .input-group{ display: none;}
+.blog_mobile_search {
+  display: flex;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+.blog_mobile_search input {
+  height: 4.6rem;
+  padding-inline: 2rem;
+  border: 1px solid #E1E1E1;
+  font: var(--font-16);
+  width: 100%;
+}
+.blog_mobile_search input:focus { box-shadow: none; outline: none; }
+.blog_mobile_search input::placeholder { color: var(--color-black); }
+.blog_mobile_search .btn-outline-secondary {
+  background-color: var(--color-92);
+  padding-inline: 1.5rem;
+  border: 0;
+  display: block;
+  padding-block: 1.4rem;
+}
+.blog_mobile_search .btn-outline-secondary img { width: 2rem; }
 .recent_comments { margin-top: 2rem; }
 .home_courses_section .left_content .courses_links{ display: none;}
 .our_cse h4{ line-height: 1.2;}
