@@ -42,6 +42,28 @@ type ApiResponse = {
   errors?: FieldErrors;
 };
 
+type PhoneLength = {
+  min: number;
+  max: number;
+};
+
+const PHONE_LENGTHS: Record<string, PhoneLength> = {
+  IN: { min: 10, max: 10 },
+  US: { min: 10, max: 10 },
+  CA: { min: 10, max: 10 },
+  GB: { min: 10, max: 10 },
+  AU: { min: 9, max: 9 },
+  CN: { min: 11, max: 11 },
+  JP: { min: 10, max: 10 },
+  SG: { min: 8, max: 8 },
+  HK: { min: 8, max: 8 },
+  AE: { min: 9, max: 9 },
+  SA: { min: 9, max: 9 },
+};
+
+const getPhoneLength = (isoCode: string): PhoneLength =>
+  PHONE_LENGTHS[isoCode] ?? { min: 8, max: 12 };
+
 function normalizeFieldErrors(errors?: FieldErrors): FieldErrors {
   const normalized: FieldErrors = {};
 
@@ -92,6 +114,8 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [selectedCountryCode, setSelectedCountryCode] = useState("IN");
   const [selectedStateCode, setSelectedStateCode] = useState("");
+  const [phoneCountryCode, setPhoneCountryCode] = useState("+91");
+  const [phoneCountryIso, setPhoneCountryIso] = useState("IN");
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [recaptchaKey, setRecaptchaKey] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -161,6 +185,8 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
 
     setSelectedCountryCode(isoCode);
     setSelectedStateCode("");
+    setPhoneCountryCode(country?.phonecode ? `+${country.phonecode.replace(/^\+/, "")}` : "+91");
+    setPhoneCountryIso(country?.isoCode ?? "IN");
     setForm((prev) => ({
       ...prev,
       country: countryName,
@@ -197,6 +223,14 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
     setErrorMessage("");
   };
 
+  const handlePhoneChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const phone = event.target.value.replace(/\D/g, "");
+    setForm((prev) => ({ ...prev, phone }));
+    clearFieldError("phone");
+    setSuccessMessage("");
+    setErrorMessage("");
+  };
+
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
     setSelectedFile(file);
@@ -217,6 +251,31 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
     setSuccessMessage("");
     setErrorMessage("");
     setErrors({});
+
+    const phone = form.phone.trim();
+    const phoneLength = getPhoneLength(phoneCountryIso);
+
+    if (!phone) {
+      setErrors({ phone: ["Phone number is required."] });
+      setErrorMessage("Please enter a valid phone number.");
+      return;
+    }
+
+    if (!/^\d+$/.test(phone)) {
+      setErrors({ phone: ["Phone number must contain digits only."] });
+      setErrorMessage("Please enter a valid phone number.");
+      return;
+    }
+
+    if (phone.length < phoneLength.min || phone.length > phoneLength.max) {
+      const lengthMessage =
+        phoneLength.min === phoneLength.max
+          ? `Phone number must be ${phoneLength.min} digits for the selected country.`
+          : `Phone number must be between ${phoneLength.min} and ${phoneLength.max} digits.`;
+      setErrors({ phone: [lengthMessage] });
+      setErrorMessage(lengthMessage);
+      return;
+    }
 
     const email = form.email.trim();
     if (!email) {
@@ -253,6 +312,7 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
         payload.append(key, value);
       });
 
+      payload.append("phone_country_code", phoneCountryCode);
       payload.append('source_url', window.location.href);
 
       if (selectedFile) {
@@ -281,6 +341,8 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
       setForm(INITIAL_FORM(openingName));
       setSelectedCountryCode("IN");
       setSelectedStateCode("");
+      setPhoneCountryCode("+91");
+      setPhoneCountryIso("IN");
       resetFileInput();
       resetRecaptcha();
     } catch {
@@ -401,7 +463,53 @@ export default function ApplyNowForm({ openingName }: { openingName: string }) {
             {getError("zipcode") ? <p style={{ color: "#b91c1c", marginTop: "0.5rem" }}>{getError("zipcode")}</p> : null}
           </div>
           <div className="form-group">
-            <input type="number" placeholder="Phone Number*" className="input_form" value={form.phone} onChange={handleInputChange("phone")} />
+            <div className="phone-input-group">
+              <select
+                className="phone-country-code"
+                value={`${phoneCountryIso}|${phoneCountryCode}`}
+                onChange={(event) => {
+                  const [isoCode, dialCode] = event.target.value.split("|");
+                  const country = countries.find((item) => item.isoCode === isoCode);
+                  const selectedCountry = country;
+
+                  setPhoneCountryCode(dialCode);
+                  setPhoneCountryIso(selectedCountry?.isoCode ?? "");
+                  setSelectedCountryCode(selectedCountry?.isoCode ?? "");
+                  setSelectedStateCode("");
+                  setForm((prev) => ({
+                    ...prev,
+                    country: selectedCountry?.name ?? "",
+                    state: "",
+                    city: "",
+                  }));
+                  clearFieldError("phone");
+                  clearFieldError("country");
+                  clearFieldError("state");
+                  clearFieldError("city");
+                }}
+                aria-label="Country code"
+              >
+                {countries
+                  .filter((country) => country.phonecode)
+                  .map((country) => {
+                    const dialCode = `+${country.phonecode.replace(/^\+/, "")}`;
+                    return (
+                      <option key={`${country.isoCode}-${dialCode}`} value={`${country.isoCode}|${dialCode}`}>
+                        {dialCode} ({country.isoCode})
+                      </option>
+                    );
+                  })}
+              </select>
+              <input
+                type="tel"
+                inputMode="tel"
+                placeholder="Phone Number*"
+                className="input_form"
+                value={form.phone}
+                onChange={handlePhoneChange}
+                maxLength={getPhoneLength(phoneCountryIso).max}
+              />
+            </div>
             {getError("phone") ? <p style={{ color: "#b91c1c", marginTop: "0.5rem" }}>{getError("phone")}</p> : null}
           </div>
           <div className="form-group">
