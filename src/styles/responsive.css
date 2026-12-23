@@ -1103,7 +1103,7 @@
 .mentor-grid{grid-template-columns: repeat(1, 1fr);}
 .res_publication.innovate{ padding-block: 0 5rem;}
 .res_publication.innovate-student{ padding-block: 5rem;}
-.fo_aic_com_grid{ padding-block: 5rem 0;}
+.fo_aic_com_grid{ padding-block: 5rem 0; margin-bottom: 2rem;}
 .center-exle-brand-grid{grid-template-columns: repeat(3, 1fr);}
 .Cnt-img img{ display: none;}
 .wipro-oracle-exe-center .tabs_section:before{ display: none;}
@@ -1163,7 +1163,7 @@
 .resboxrgt { display: flex; width: 100%; }
 .project_contentsec .cus-btn{ padding: 1rem 2rem;}
 .faculties_main .faculties_title, .custom_heading_grid{ display: block;}
-.department-page .custom_heading_grid .right{ margin: 2rem 0 0 -1.2rem;}
+.department-page .custom_heading_grid .right{ margin: 0rem 0 0 -1.2rem;}
 .blog_listing_right{ padding-top: 4rem;}
 .blog_listing { padding-block: 4rem 5rem; }
 .blog_listing_right .input-group{ display: none;}
@@ -1172,6 +1172,12 @@
   width: 100%;
   margin-bottom: 3rem;
 }
+.anti_ragging_grid .anti_ragging_img{ padding-top: 3rem; margin-bottom: 3rem;}
+.anti_ragging_grid .anti_ragging_img h2{ margin-bottom: 2rem;}
+.anti_ragging_grid .anti_ragging_content h5{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
+.or_cmit_left  h4{ margin-bottom: 1.5rem; font: var(--font-21); font-weight: 600;}
+.anti_ragging_grid h2 { margin-bottom: 1rem; }
+
 .blog_mobile_search input {
   height: 4.6rem;
   padding-inline: 2rem;
@@ -1239,7 +1245,7 @@
 .cus-tab .tabs ul li a{border-bottom: .1rem solid var(--color-92);}
 .cus-tab .tabs ul li a.active{border-bottom: .2rem solid var(--color-92); color: var(--color-89);}
 .accredation_section .acre_slider .navigation_btn{ position: relative;}
-.achivent_bgbox .custom_heading_grid{ display: flex;}
+.achivent_bgbox .custom_heading_grid{ display: flex; margin-bottom: 1.5rem;}
 .research-innovation-iic .amatra_grid{ display: none;}
 .amatra_title h4{ height: auto; font: var(--font-18); line-height: 1.4; margin-bottom: 1.5rem;}
 .res_publication_ttl br{ display: none;}
@@ -1349,6 +1355,8 @@
 .acx_rgt2 > .acx_list {
     margin-top: 3rem;
 }
+.dept_gridmain { padding-block: 5rem; }
+.academics-departments .dept_maingrid{ padding-bottom: 0;}
 
 /* the-group */ }
 
@@ -1373,11 +1381,12 @@
 .team-members-grid { grid-template-columns: repeat(1, 1fr); }
 .governance-and-advisory-boards .cabIntroX_grid { grid-template-columns: repeat(1, 1fr); }
 .about_section h2 { font: var(--font-18); font-weight: 400; line-height: 1.3; }
-.tcex_btm_des .font36 { font: var(--font-24); font-weight: 600; line-height: 1.3; }
+.tcex_btm_des .font36 { font: var(--font-18); font-weight: 400; line-height: 1.3; }
 .inspiration_section h3 { font: var(--font-24); font-weight: 600; line-height: 1.3; }
 .industrial_visit_section h3 { font: var(--font-24); font-weight: 600; line-height: 1.3; }
 .media_grid { grid-template-columns: repeat(1, 1fr); gap:5rem;}
 .faculty_header .form-select { max-width: 100%; }
+.tcex_btm_des { padding-top: 3rem; }
 .faculty_header { flex-wrap: wrap; gap: 2rem; }
 .research_conduct h3 { font: var(--font-24); line-height: 1.3; font-weight: 600; }
 .research_conduct h3, .academic_facility_section h2 { font: var(--font-24); line-height: 1.3; font-weight: 600; }
@@ -1471,7 +1480,7 @@
 .faculties_main .faculties_title .title48{ font: var(--font-24); font-weight: 600;}
 .rese_top_title h3{ font: var(--font-24); font-weight: 600;}
 .activites_sec .title48{font: var(--font-24); font-weight: 600;}
-.cse_banner_img figcaption h3{font: var(--font-24); font-weight: 600;}
+.cse_banner_img figcaption h3{font: var(--font-18); font-weight:500; line-height: 1.4;}
 .cse_banner_img figcaption p{ font: var(--font-14);}
 .academic_list ul:last-child li a{ margin-bottom: 0;}
 .profile h3{ padding-right: 0;}
@@ -1482,7 +1491,7 @@
 .activites_sec .title48{ font: var(--font-24); font-weight: 600;}
 .lab_lftsec .title48{ font: var(--font-24); font-weight: 600;}
 .faculties_main .faculties_title .title48{ font: var(--font-24); font-weight: 600;}
-.our_cse h4{ font: var(--font-24); font-weight: 600;}
+.our_cse h4{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
 .home_placement_left .sec_title .title48{ font: var(--font-24); font-weight: 600; letter-spacing: 0;}
 .cse_course_info{ gap: 2rem;}
 .achivent_bgbox .title48{ font: var(--font-24); font-weight: 600; margin-bottom: 1rem;}
@@ -1548,6 +1557,10 @@
 .tsn_rou_box {        padding: 1rem 5rem 2rem 1rem;}
 .oth_ac_lft{grid-template-columns: 1fr;}
 .oth_ac_rgt{padding-inline: 2rem;}
+.academics-departments .about_menu_bar{ top: 0;}
+.academics-departments .dept_maingrid{ padding-top: 0;}
+.dept_gbox h3{ font: var(--font-18); font-weight: 500; margin-top: 2rem; line-height: 1.4;}
+
  }
 /* 575 end */
 @media (max-width: 529px) {

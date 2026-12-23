@@ -881,6 +881,10 @@
 .sterco_accordion_content .sterco_content_box .custom_link{color: var(--color-89); border-bottom: 1px dashed var(--color-89); font: var(--font-18); padding-bottom: 0.5rem; font-weight: 600; margin-top:0rem; display:inline-block;}
 
 .facilities-centre-for-innovation .committee_members{ padding-top: 5rem;}
+
+
+
+
 /* =========================
    MOBILE
 ========================= */
@@ -1647,6 +1651,8 @@
     .research-innovation-state-of-the-art .media_coverage { padding-block: 8rem 5rem; }
     .hostel_facilies .library_grid { grid-template-columns: 100%; gap: 0rem; }
     .mess_cafeteria .outer:before{ display: none;}
+    .res_publication .res_publication_ttl h4{ font:var(--font-18); line-height: 1.4; font-weight: 500;}
+    .tp_ov_rgtimg h4{ margin-bottom: 2rem;}
 }
 
 /* ============= Campus Facilities End============= */
@@ -2599,7 +2605,7 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .clb_bottom_list::after { background-color: var(--color-F4); left: -10rem; top: 0; bottom: 0; width: 10rem; content: ""; position: absolute; }
 .clb_bottom_list::before { background-color: var(--color-F4); right: -10rem; top: 0; bottom: 0; width: 10rem; content: ""; position: absolute; }
 .clb_bottom_list ul li{ margin-top: 0;}
-
+.school_of_ai .workshop_slider_wrapper { padding-bottom: 3rem;}
 
 
 .heighlight_section{background-color: var(--color-F4); padding-block:0rem 8rem; position: relative; }
@@ -2797,6 +2803,9 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
     .head_commttesec {padding-block: 5rem;}
     .head_commi_grid { grid-template-columns: repeat(2, 1fr); gap: 1rem;}
     .head_commi_grid .head_commit_box h3{ font: var(--font-18); font-weight: 500; line-height: 1.4;}
+    .department-page .blanket-box { margin-right: 0; }
+    .cse_banner_img figcaption h3 span{ font-weight: 400; }
+
 }
 
 @media (max-width:767px){
@@ -2934,6 +2943,8 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
     .blog_cnt a { margin-left: 0; }
     .blog_listing { padding-block: 4rem 5rem; }
     .categories_section{padding: 2rem 0;}
+    .iqac-function .inner-iqac-function:after { height: 10rem; background-size: cover; }
+    
 }
 
 .admin_form { background-color: var(--color-F4); padding: 3rem 2rem; margin-top: 5rem; font: var(--font-16); color: var(--color-black); }

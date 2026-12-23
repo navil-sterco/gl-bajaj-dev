@@ -1482,7 +1482,10 @@ main { overflow: hidden; }
 .home_placement_stats .single_placement:last-child { padding-left: 0; border-left: 0; }
 .right_slider .slider_btns .prev_swiper_btn, .right_slider .slider_btns .next_swiper_btn { top: 2rem; }
 .home_placement_company_header { display: none; }
-.slider_top { padding-left: 1.5rem; }
+.slider_top { padding-left: 0rem; }
+.achivent_bgbox .font24 {
+    margin-bottom: 0;
+}
 .home_placement_student_slider { margin-right: -1.5rem; }
 .home_courses_section .courses_links .course_link { position: relative; width: 100%;}
 .home_courses_section .courses_links .course_link::after { content: ""; background-image: url(/images/home/slide_arrow_right.svg); background-position: center; background-repeat: no-repeat; width: 3rem; height: 3rem; position: absolute; top: 2rem; right: 0; background-color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px #00000026; }
