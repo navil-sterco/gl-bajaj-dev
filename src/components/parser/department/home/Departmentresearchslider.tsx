@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import { BASE_URL } from "@/src/config/config";
 
 import "swiper/css";
@@ -32,9 +32,14 @@ export default function DepartmentResearchSlider({ items, slug, parentSlug, page
   return (
     <Swiper
       className="cse_research_slider"
-      modules={[Navigation]}
+      modules={[Navigation, Autoplay]}
       spaceBetween={20}
       loop={canLoop}
+      autoplay={{
+        delay: 3000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      }}
       navigation={
         canLoop
           ? {

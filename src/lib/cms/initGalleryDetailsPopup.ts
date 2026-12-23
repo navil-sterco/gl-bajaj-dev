@@ -15,11 +15,20 @@ export async function InitGalleryDetailsPopup(root: HTMLElement): Promise<() => 
         const gallery = allItems.map((el) => ({
           src: el.getAttribute("data-src") ?? "",
           type: "image" as const,
-          caption: el.getAttribute("data-caption") ?? "",
+          // caption: el.getAttribute("data-caption") ?? "",
         }));
         Fancybox.show(gallery, {
           startIndex: index,
-          Carousel: { Thumbs: false },
+          Carousel: {
+            Thumbs: false,
+            Toolbar: {
+              display: {
+                left: [],
+                middle: [],
+                right: ["close"],
+              },
+            },
+          },
         });
       };
       item.addEventListener("click", handler);

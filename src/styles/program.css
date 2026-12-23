@@ -347,11 +347,17 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
  .award-detail-sec .award-detail-text { padding-inline: 0rem 0; }
 }
 
+
+
 .csr-sec { padding-block: 5rem 10rem; }
 .csr-txt h4 { color: var(--color-64); font-weight: 700; margin-bottom: 4rem; }
 .csr-txt h3 { color: var(--color-92); letter-spacing: -1.8px; margin-bottom: 4rem; }
 .csr-txt p { color: var(--color-33); }
 .csr-sec1 { padding-block: 0 12rem; }
+.csr-sec1.alumni_chaper_main .csr-bg .csr-design{margin-top: -5rem;right: 20rem;}
+.csr-sec1.alumni_chaper_main .csr-bg .csr-design img{max-width: 75rem;}
+.csr-sec1.alumni_chaper_main .csr-bg .csr-design1 img{max-width: 86rem;}
+.csr-sec1.alumni_chaper_main .csr-bg{padding-bottom: 7rem;}
 .csr-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; position: relative; padding-block: 8rem 0; }
 .csr-text-list { padding: 9rem 23rem 0 12rem; }
 .csr-bg { position: relative; }
@@ -426,6 +432,10 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
 .making-box { background-color: var(--color-fa); padding: 8rem 3rem; display: grid; grid-template-columns: 44% auto; position: relative; }
 .making-text { padding: 0 11rem 0 12rem; }
 .making-right { margin-top: -44rem; }
+.stdnt_chptr_frst_dsgn {margin-top: -9rem;}
+.stdnt_chptr_frst_dsgn img{max-width: 85rem;}
+.stdnt_chptr_scnd_dsgn img{max-width: 77rem;}
+.stdnt_chptr_mid .csr-list-new{padding-bottom:20rem;}
 
 @media (max-width: 1920px) {
  .blanket-box, .blanket-list { margin-right: -2rem; }
@@ -605,7 +615,31 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .contact-heading h3 { font: var(--font-28); font-weight: 600; letter-spacing: 0; }
     .institute_faq_section .col-lg-9{ width: 100%;}
     .institute_faq_section { padding:5rem 0; }
-    .bottom_menus{ display: none;}
+    .bottom_menus { display: none; width: 100%; }
+    .bottom_menus.mobile_menu_open { display: block; }
+    .bottom_menus .container-fluid { padding-inline: 1.5rem; }
+    .bottom_menus .inner_nav {
+        display: block;
+        width: 100%;
+        padding-block: 1rem 1.5rem;
+    }
+    .bottom_menus .about_menu_links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0;
+    }
+    .bottom_menus .about_menu_links li {
+        width: 100%;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    .bottom_menus .about_menu_links li:last-child { border-bottom: 0; }
+    .bottom_menus .about_menu_links a {
+        display: block;
+        font: var(--font-16);
+        line-height: 1.4;
+    }
     .award-detail-text { padding-inline: 0; order: 2; }
     .award-detail-heading { margin-bottom: 4rem; }
     /* .award-detail-list1{ display: none;} */
@@ -682,12 +716,12 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
 }
 
 @media (max-width: 575px) {
-.csr-txt h3{ font: var(--font-18); font-weight: 400; line-height: 1.3; margin-bottom: 2rem;}
+.csr-txt h3{ font: var(--font-20); font-weight: 600; line-height: 1.3; margin-bottom: 2rem;}
 .csr-txt h4{margin-bottom: 2rem;}
 .csr-text h3{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
 .award-heading h3{ font: var(--font-18); font-weight: 400; line-height: 1.4; margin-top: 1rem;}
 .tcex_btm_des { padding-top: 3rem; }
-.innovation-incubation h3{ font: var(--font-24); font-weight: 600; margin-block:2rem 2rem;}
+.innovation-incubation h3{ font: var(--font-20); font-weight: 600; margin-block:2rem 2rem;}
 .education-cell-grid { grid-template-columns: repeat(2, 1fr); }
 .mission-Cnt { padding: 3rem; }
 .institute_faq_section .tp_accbox .accordion-header .icon{ height: 3rem; min-width: 3rem; line-height: 1.3; padding-bottom: 0.8rem; }
@@ -696,6 +730,7 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
 .contact-heading h3 { font: var(--font-24); font-weight: 600 ;}
 .contact-icon { margin-right: 1rem; }
 .road-text h3{ line-height: 1.2;}
+
 
 }
 
@@ -712,7 +747,7 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .faculty_grid { grid-template-columns: repeat(1, 1fr); }
     .accordion-body{ padding-inline: 0;}
     .item-content .program-list:nth-last-child(2) { padding-block:0 4rem; }
-    .program-duration h3, .program-intake h3, .program-approvals h3{font: var(--font-24); font-weight: 600;}
+    .program-duration h3, .program-intake h3, .program-approvals h3{font: var(--font-20); font-weight: 600;}
     .program-duration p{ font: var(--font-14);}
     .program-duration h5, .program-intake h5, .program-approvals h5{ font: var(--font-16); font-weight: 600;}    
     .form-container input, .form-container select, .form-container textarea{padding: 0.5rem 1.2rem;}

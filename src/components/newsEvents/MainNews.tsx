@@ -3,15 +3,23 @@ import Image from "next/image";
 import Link from "next/link";
 import NoData from "../ui/NoData";
 import DepartmentFilter from "./DepartmentFilter";
+import NewsSearch from "./NewsSearch";
 
 interface Props {
   data: any;
   slug: string;
   departments: { name: string; slug: string }[];
   currentDepartment: string;
+  currentSearch: string;
 }
 
-export default function MainNews({ data, slug, departments, currentDepartment }: Props) {
+export default function MainNews({
+  data,
+  slug,
+  departments,
+  currentDepartment,
+  currentSearch,
+}: Props) {
   if (!data) {
     return (
       <section className="news_section">
@@ -21,6 +29,10 @@ export default function MainNews({ data, slug, departments, currentDepartment }:
               <DepartmentFilter
                 departments={departments}
                 currentDepartment={currentDepartment}
+                basePath="/happenings/news-events"
+              />
+              <NewsSearch
+                currentSearch={currentSearch}
                 basePath="/happenings/news-events"
               />
             </div>
@@ -47,7 +59,10 @@ export default function MainNews({ data, slug, departments, currentDepartment }:
                   loading="lazy"
                 />
                 {data?.slug && (
-                  <Link className="strech_link" href={BASE_URL + 'happenings/' + slug + "/" + data.slug} />
+                  <Link
+                    className="strech_link"
+                    href={BASE_URL + "happenings/" + slug + "/" + data.slug}
+                  />
                 )}
               </figure>
             </div>
@@ -58,30 +73,42 @@ export default function MainNews({ data, slug, departments, currentDepartment }:
                   currentDepartment={currentDepartment}
                   basePath="/happenings/news-events"
                 />
+                <NewsSearch
+                  currentSearch={currentSearch}
+                  basePath="/happenings/news-events"
+                />
               </div>
-              <div className="news_cnt">
-                {data?.date && (
-                  <p className="date">
-                    {new Date(data.date).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </p>
-                )}
-                {data?.heading && 
-                  <h3>{data.heading}</h3>
-                }
-                {data?.description && <p>{data.description}</p>}
-                {data?.slug && (
-                  <Link href={BASE_URL + 'happenings/' + slug + "/" + data.slug}>
-                    <img
-                      src="/images/home/slide_arrow_right.svg"
-                      alt="arrow"
-                      className="img-fluid"
-                    />
-                  </Link>
-                )}
+              <div className="news_content_outer">
+                <div className="news_cnt">
+                  {data?.date && (
+                    <p className="date">
+                      {new Date(data.date).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </p>
+                  )}
+                  <div className="title_desc">
+                    {data?.heading && <h3>{data.heading}</h3>}
+                    {data?.description && <p>{data.description}</p>}
+                    <Link className="streched_link"
+                        href={BASE_URL + "happenings/" + slug + "/" + data.slug}
+                      ></Link>
+                  </div>
+                  {data?.slug && (
+                    <Link
+                      href={BASE_URL + "happenings/" + slug + "/" + data.slug}
+                    >
+                      <img
+                        src="/images/home/slide_arrow_right.svg"
+                        alt="arrow"
+                        className="img-fluid"
+                      />
+                    </Link>
+                  )}
+                  
+                </div>
               </div>
             </div>
           </div>
