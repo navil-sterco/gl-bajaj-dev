@@ -1512,6 +1512,7 @@
 .incubation-highlight-sec .incu_hig_title { margin-bottom: 8.4rem; }
 .inc_high_grid { display: grid; gap: 12.5rem; grid-template-columns: 34.1% auto; }
 .inc_high_lft>h4 { margin-bottom: 4rem; }
+.inc_high_lft .view_more_btn { margin-top: 3rem;}
 .ins_indu_cell { padding-block: 10rem 15rem; background-color: var(--color-F4); position: relative; }
 .ins_to_title h4 { margin-bottom: 4rem; }
 .ins_to_title>p { padding-bottom: 5.5rem; }
@@ -1653,6 +1654,7 @@
     .mess_cafeteria .outer:before{ display: none;}
     .res_publication .res_publication_ttl h4{ font:var(--font-18); line-height: 1.4; font-weight: 500;}
     .tp_ov_rgtimg h4{ margin-bottom: 2rem;}
+    .search .about_menu_bar{ top: 0;}
 }
 
 /* ============= Campus Facilities End============= */
@@ -2226,7 +2228,7 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
     .alc_contextsec h5 { margin-bottom: 2rem; }
     .alumni-pattern{ display: none;}
     .alc_contextsec h3{ font: var(--font-24); margin-bottom: 2rem; font-weight: 600;}
-    .inc_high_lft .view_more_btn { display: none;}
+    /* .inc_high_lft .view_more_btn { display: none;} */
     .ins_to_title h4 { margin-bottom: 2rem; }
     .ins_indu_cell:after{width: 56rem;
     height: 6.3rem;}
