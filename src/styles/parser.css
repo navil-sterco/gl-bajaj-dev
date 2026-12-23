@@ -1034,7 +1034,9 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .intern_slider_section .title24{font: var(--font-16); font-weight: 700;}
 .intern_slider_section .title48{font: var(--font-28); letter-spacing: -1.4px; font-weight: 400;}
 
-
+.home_testimonials .desc .long_des, .home_testimonials .desc .short_des {
+    margin-top:2rem;
+}
 
 /* ====== INTERN SLIDER SECTION ============*/
 
@@ -1509,9 +1511,10 @@ main { overflow: hidden; }
 .exam-system-page .kf_grid { grid-template-columns: repeat(1, 1fr); }
 .res_publication .table-wrapper tbody tr td:last-child{ white-space: nowrap;}
 .tp_ov_pattern { display: none;}
-.research_conduct h3, .academic_facility_section h2, .or_cmit_right h3{ font: var(--font-24);}
+.research_conduct h3, .academic_facility_section h2, .or_cmit_right h3{ font: var(--font-18); line-height: 1.4;}
 .our_cmit_grid { gap: 3rem; }
 /* .home_courses_section .left_content .courses_links { display: block; max-width: 100%; } */
+.acx_sec{padding-top: 4rem;}
  }
 
 @media (max-width:575px) {

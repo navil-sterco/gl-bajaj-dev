@@ -457,6 +457,8 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .csr-design1{ max-width: 55%;}
     .csr-list2 .csr-text-list { padding: 3rem 7rem 0 12rem; }
     .stationary-text { padding: 1rem 8rem; }
+    .csr-text-list { padding: 0rem 23rem 0 10rem; }
+
 }
 
 
@@ -547,7 +549,7 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .hierarchy-text{padding-inline: 5rem;}
     .faculty_grid { grid-template-columns: repeat(2, 1fr); gap: 7rem 2rem; }
     .road-text h3{ margin-bottom: 2rem;}
-    .blanket-text h3{ font: var(--font-28);}
+    .blanket-text h3{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
     .excellence-sec3 .blanket-list{ margin-right: 0;}
     .ar-vr-sec h3{ font: var(--font-28); font-weight: 600;}
     .center-exle-brand-grid{ gap:2rem;}
@@ -676,21 +678,21 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .career-list { grid-template-columns: repeat(2, 1fr); padding-bottom: 3rem;}   
     .txdcx_banner_img figcaption { right: 3rem; }
     /* .privacy_policy, .terms-and-conditions-page { padding-block: 6rem 6rem; } */
-
+.alumni-events .csr-sec3 { margin-top: 4rem; }
 }
 
 @media (max-width: 575px) {
 .csr-txt h3{ font: var(--font-18); font-weight: 400; line-height: 1.3; margin-bottom: 2rem;}
 .csr-txt h4{margin-bottom: 2rem;}
-.csr-text h3{ font: var(--font-24); font-weight: 600;}
-.award-heading h3{ font: var(--font-24); font-weight: 600;}
+.csr-text h3{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
+.award-heading h3{ font: var(--font-18); font-weight: 400; line-height: 1.4; margin-top: 1rem;}
 .tcex_btm_des { padding-top: 3rem; }
 .innovation-incubation h3{ font: var(--font-24); font-weight: 600; margin-block:2rem 2rem;}
 .education-cell-grid { grid-template-columns: repeat(2, 1fr); }
 .mission-Cnt { padding: 3rem; }
 .institute_faq_section .tp_accbox .accordion-header .icon{ height: 3rem; min-width: 3rem; line-height: 1.3; padding-bottom: 0.8rem; }
 .road-text h3{ font: var(--font-24);}
-.blood_donation_Bx1 blockquote, .blood_donation_Bx blockquote{ font: var(--font-24); font-weight: 600;}
+.blood_donation_Bx1 blockquote, .blood_donation_Bx blockquote{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
 .contact-heading h3 { font: var(--font-24); font-weight: 600 ;}
 .contact-icon { margin-right: 1rem; }
 .road-text h3{ line-height: 1.2;}
