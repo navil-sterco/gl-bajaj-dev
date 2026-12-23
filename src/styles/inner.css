@@ -1630,6 +1630,7 @@
     .mess_cafeteria .outer:before{ display: none;}
     .res_publication .res_publication_ttl h4{ font:var(--font-18); line-height: 1.4; font-weight: 500;}
     .tp_ov_rgtimg h4{ margin-bottom: 2rem;}
+    .search .about_menu_bar{ top: 0;}
 }
 
 /* ============= Campus Facilities End============= */
