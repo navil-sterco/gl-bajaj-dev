@@ -853,7 +853,8 @@
 .alu-detail-title h3{ font: var(--font-28); letter-spacing: 0; line-height: 1.3;}
 .cse_research_main .cse_research_slider { margin-bottom: 10rem; margin-left: 0; }
 .container .container25{ padding-inline: 0;}
-.vm-description{ max-height: 100%!important;}
+.vm-description{ max-height: 100%;}
+.department_overview_section .vm-description{max-height:unset}
 .accreditaion_media_wrapper { grid-template-columns: 100%; }
 .accreditations_section { padding-block: 5rem 0; }
 .accreditations_section .accreditaion_media_wrapper h4{ font: var(--font-28);}
