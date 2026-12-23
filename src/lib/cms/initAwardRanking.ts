@@ -30,6 +30,7 @@ export async function InitAwardRanking(root: HTMLElement): Promise<() => void> {
       new SwiperCore(slider, {
         modules: [Navigation, Autoplay, Grid],
         loop: false,
+        watchOverflow: true,
         spaceBetween: 0,
         autoplay: {
           delay: 2500,
@@ -40,15 +41,12 @@ export async function InitAwardRanking(root: HTMLElement): Promise<() => void> {
         breakpoints: {
           0: {
             slidesPerView: 2,
-            grid: { rows: 3, fill: "row" },
           },
           991: {
             slidesPerView: 3,
-            grid: { rows: 2 },
           },
           1200: {
             slidesPerView: 6,
-            grid: { rows: 1 },
           },
         },
       })

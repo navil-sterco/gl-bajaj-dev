@@ -46,8 +46,31 @@
 /* =========department home mou ===============*/
 .department_home_mou .mou_heading { display: flex; justify-content: space-between; }
 .department_home_mou .mou_heading .font24{font: var(--font-36); font-weight: 700;}
-.vm-description { overflow: hidden; transition:0.2s all ease-in-out }
-.vm-description.expanded { height:auto; max-height: unset !important; }
+
+.vm-description {
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+/* fades the text itself, so it works on any background */
+.vm-description.is-collapsed {
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+/* .view_more_btn::after { content: "Read more"; }
+.view_more_btn.expanded::after { content: "Read less"; } */
+
+/* let the small square button grow to fit the label */
+/* .view_more_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 8px 16px;
+  margin-top: 12px;
+} */
+
 .common_image_slider { overflow: hidden; }
 .common_image_slider .default_image_slider{width:100%;}
 .field-error { display: block; margin-top: 4px; font: var(--font-14); color: #e53e3e; }
@@ -2695,6 +2718,9 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .genmainbox { display: flex; gap: 2.5rem; padding-top: 1rem; }
 .car_form_mainsec h5 { margin-bottom: 2rem; font-weight: 600; }
 .career_form h4 { margin-bottom: 0rem; }
+.phone-input-group { display: flex; gap: 0.8rem; }
+.phone-input-group .phone-country-code { width: 11.5rem; flex: 0 0 11.5rem; }
+.phone-input-group .input_form { flex: 1; min-width: 0; }
 .fm_gr_grid input[type="file"] { padding: 0; border: none; }
 .fm_gr_grid input[type="file"]::file-selector-button { background: var(--color-AE); color: #fff; border: none; padding: 1.5rem 2rem; cursor: pointer; border-radius: 0px; margin-right: 1.5rem; margin-left: 0rem; margin-top: 0rem; transition: all 0.5s; }
 .fm_gr_grid input[type="file"]:hover::file-selector-button { background-color: var(--color-64); }

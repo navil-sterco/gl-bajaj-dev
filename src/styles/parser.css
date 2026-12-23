@@ -891,7 +891,7 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
   .h_r_award_Card { padding-inline: 3rem; }
 .home_placement_student_slider .placement_img { position: relative; }
 .award_swipr_main { margin-top: 5rem; }
-.award_ranking .swiper-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 4rem; }
+/* .award_ranking .swiper-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 4rem; } */
 .award_ranking .swiper-wrapper .swiper-slide { margin: 0 auto; }
 .home_rank_award .container { padding-inline: 0; }
 .home_placement_student_slider .swiper-slide { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -1154,7 +1154,8 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
   .h_r_award_Card { padding-inline: 3rem; }
 .home_placement_student_slider .placement_img { position: relative; }
 .award_swipr_main { margin-top: 5rem; }
-.award_ranking .swiper-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 4rem; }
+/* .award_ranking .swiper-wrapper { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 4rem; } */
+.award_ranking .swiper-wrapper {flex-wrap: unset!important;}
 .award_ranking .swiper-wrapper .swiper-slide { margin: 0 auto; }
 .home_rank_award .container { padding-inline: 0; }
 .home_placement_student_slider .swiper-slide { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -1460,6 +1461,9 @@ main { overflow: hidden; }
   .home_about_glb_section .video_grid { margin-top: 6rem; }
   .homepage .home_testimonials .desc_content .desc { max-height: max-content; }
   .content_col .arrow_btn1{ margin-bottom: 1.5rem;}
+  .home_rank_award .navigation_btns{display: flex; justify-content: center; gap: 1rem;}
+  .home_rank_award .swiper-button-prev,
+  .home_rank_award .swiper-button-next{position: relative; top: unset; transform: unset; left: unset; right: unset; display: block; margin: unset;}
 }
 
 
@@ -1502,7 +1506,6 @@ main { overflow: hidden; }
 .home_research_section .single_stat:first-child { border-right: .1rem solid var(--color-C0); }
 .home_research_section .single_stat:nth-child(2) { border-left: 0; }
 .h_r_award_Card figure img { height: 5rem; }
-.home_rank_award .swiper-button-next, .home_rank_award .swiper-button-prev { display: none; }
 .group_counter ul { grid-template-columns: repeat(2, 1fr); }
 .shaping_future_grid{grid-template-columns: repeat(1, 1fr);}
 .shaping_future_Bx figcaption { padding: 2rem 1rem 1.5rem; margin-top: 0;}
