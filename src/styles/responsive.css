@@ -117,7 +117,7 @@
 .governance-and-advisory-boards .cabIntroX_grid { grid-template-columns: repeat(2, 1fr); }
 .governance-and-advisory-boards .cabIntroX_sex { padding-bottom: 0; }
 .team-members-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
-.committee_members { padding-block:0 5rem; }
+.committee_members { padding-block:5rem; }
 .about_section h2 { letter-spacing:0rem; padding-right: 0; font: var(--font-28); }
 .inspiration_section h3 { font: var(--font-28); margin-bottom: 4rem; letter-spacing: 0; }
 .philosophy_section h2 { font: var(--font-28); letter-spacing: 0; }
@@ -243,10 +243,10 @@
 .classroom_cnt_Bx > p { padding-right: 0; padding-block: 2rem 3rem; }
 .classroom_facility li { line-height: 1.3; }
 .library_grid { padding-block:5rem; grid-template-columns:100%; gap: 3rem; }
-.library_right h4 { font: var(--font-24); }
-.library_img ul { padding-inline: 0; }
+.library_right h4 { font: var(--font-18); line-height: 1.4;}
+.library_img ul { padding-inline: 0;  }
 .library_img ul li { font: var(--font-14); }
-.collection_cnt { padding-right: 0; }
+.collection_cnt { padding-right: 0;padding-top: 0; }
 .the_collection_grid { grid-template-columns: 100%; padding-block: 5rem; display: flex; flex-direction: column-reverse; flex-wrap: wrap; }
 .library_grid:before { display: none; }
 .academic_facility_section { padding-block: 5rem 2rem; }
@@ -331,13 +331,16 @@
 /* .res_publication .res_publication_ttl { display: none ; } */
 .international_relations_section { padding-block: 5rem; }
 .school_of_ai { padding-block: 5rem; }
-.school_of_ai blockquote { font: var(--font-21); line-height: 1.3; padding-block: 2rem 4rem; }
+.school_of_ai blockquote { font: var(--font-18); line-height: 1.3; padding-block: 2rem 4rem; }
 .school_of_ai h3 { font: var(--font-28); font-weight: 600; }
 .vvdn_technologies { padding-block: 5rem; }
 .institutional-grid .institutional-img { padding-left: 0; }
 .institutional-grid { display: flex; flex-direction: column-reverse; gap: 3rem; }
+.vvdn_technologies .institutional-grid { display: flex; flex-direction: column; gap: 3rem; }
+
+
 .institutional-img img { width: 100%; }
-.vvdn-Cnt blockquote { max-width: 100%; font: var(--font-21); line-height: 1.3; padding-block: 2rem 4rem; }
+.vvdn-Cnt blockquote { max-width: 100%; font: var(--font-18); line-height: 1.3; padding-block: 2rem 4rem; }
 .institutional-grid-2 { display: flex; flex-direction: column; gap: 3rem; }
 .institutional-grid-2 .institutional-img { padding-right: 0; }
 .vvdn-Cnt p { max-width: 100%; }
@@ -375,7 +378,7 @@
 .best_title h4 { font: var(--font-28); letter-spacing: 0; }
 .best_title { margin-bottom: 3rem; }
 .best_prac_lft > h4 { margin-bottom: 2rem; }
-.best_prac_lft .best_pra_pdf { display: none; }
+/* .best_prac_lft .best_pra_pdf { display: none; } */
 .iqac-value-eduction-cell h3 { font: var(--font-28); margin-bottom: 3rem; letter-spacing: 0; font-weight: 600;}
 .facilities_policy h2 { margin-bottom: 2rem; }
 .value-education-sec2 .inner-iqac-function-grid .inner-iqac-function-Cnt { padding-right: 0; }
@@ -387,6 +390,9 @@
 .career_sec_tabmain .xtabs_sec{ display: flex; flex-direction: column-reverse;}
 .career_sec_tabmain:before{ display: none;}
 .xtabs_nav{ width: 100%;}
+.bs_plbm_bx > h2 {
+    margin-bottom: 2rem;
+}
 .xtab_content_area{ width: 100%;}
 .career_emptitle p{padding-right: 0rem;}
 .confrence_section { padding-block: 5rem; }
@@ -489,7 +495,7 @@
 .workshops-and-seminars-list .gallery_list{ column-count: 1;}
 .workshops-and-seminars-list .gallery_list figure img{ width: 100%;}
 .acx_grid{ display: flex; flex-direction: column-reverse; gap: 4rem; margin-bottom: 2rem;}
-.acx_sec .acx_ttl{ padding-block: 5rem;}
+.acx_sec .acx_ttl{ padding-block:0 5rem;}
 .acx_lft figure{ display: none;}
 .acx_grid2{ display: grid; flex-wrap: wrap; gap: 2rem; grid-template-columns: 100%;}
 .acx_grid2 span{ margin-bottom: 2rem;}
@@ -514,20 +520,21 @@
 .incu_hig_title h4 br{ display: none;}
 .inc_high_grid{ gap: 5rem;}
 .incubation-highlight-sec .incu_hig_title { margin-bottom: 5rem; }
+.facilities-other-page .incubation-highlight-sec .incu_hig_title { margin-bottom: 1rem; }
 .ins_indu_cell{ padding-block: 5rem 12rem;}
 .primary_obj_aic { padding-block: 5rem; }
 .primary_obj_grid { display: flex; flex-direction: column-reverse; gap: 3rem;}
 .primary_obj_grid h5{ margin-bottom: 3rem; padding-top:0;}
-.primary_obj_grid h3{ font: var(--font-24); margin-bottom: 3rem;}
+.primary_obj_grid h3{ font: var(--font-18); margin-bottom: 3rem; line-height: 1.4;}
 .primary_obj_aic_two{padding-block: 5rem;}
 .primary_obj_aic_two:after{ display: none;}
-.primary_obj_aic_two h3{font: var(--font-24); margin-bottom: 3rem;}
+.primary_obj_aic_two h3{font: var(--font-18); margin-bottom: 3rem;line-height: 1.4;}
 .primary_obj_aic_two p{ margin-bottom: 4rem;}
 .incu_hig_title h4{ font: var(--font-28); letter-spacing: 0; font-weight: 600;}
 .fo_aic_com_grid{ display: block; left: 0; right: 0; padding-block: 5rem; }
 .fo_aic_bgbox{background-color: transparent;}
 .fo_aic_com_grid .fo_content_rgt h5{ margin-block: 5rem 2rem;}
-.fo_aic_com_grid .fo_content_rgt h3{ font: var(--font-24); font-weight: 600;}
+.fo_aic_com_grid .fo_content_rgt h3{ font: var(--font-18); font-weight: 500; line-height: 1.4;}
 .other_activi_sec { padding-block: 5rem; }
 .other_acti_grid{ display: block;}
 .oth_ac_rgt{ padding-top: 3rem;padding-inline: 3rem 3rem;}
@@ -760,7 +767,7 @@
 .department-page .tabs_section .tab-content.active .acc-body { display: block; }
 .department-page .tabs_section .tab-content .acc-body { display: none; }
 .our_cse p { max-width: 100%; }
-.vision_grid_bx p{ font: var(--font-24);}
+.vision_grid_bx p{font: var(--font-18); line-height: 1.4;}
  /* .vm-description{ max-height: 100%!important;} */
 .cse_course_offered .row{ margin: 0; display: block;}
 .cse_course{ flex-wrap: wrap;}
@@ -771,7 +778,7 @@
 .laboraties_mainsec .lab_grid{ gap: 0;}
 .achivent_bgbox { padding-block: 5rem; }
 .achivent_bgbox .title48{ font:var(--font-28); font-weight: 600;}
-
+.library_img ul li:first-child{ border-left: 0;}
 .achivent_grid { grid-template-columns: 100%;}
 .department_clubs_section{ padding-top: 5rem;}
 .dep_projects.reverse:after{ display: none;}
@@ -850,7 +857,7 @@
 .alumni-detail-grid-reverse .alumni-detail-content { padding: 0; }
 .alumni-pattern-right{ display: none;}
 .alc_contextsec{    margin-bottom: 5rem;}
-.alu-detail-title h3{ font: var(--font-28); letter-spacing: 0; line-height: 1.3;}
+.alu-detail-title h3{ font: var(--font-18); letter-spacing: 0; line-height: 1.4;}
 .cse_research_main .cse_research_slider { margin-bottom: 10rem; margin-left: 0; }
 .container .container25{ padding-inline: 0;}
 .vm-description{ max-height: 100%!important;}
@@ -904,8 +911,19 @@
 .newst_details_header{padding-bottom: 2rem;}
 #cms-block-jw71q2{ overflow: hidden;}
 .news_details{ overflow: hidden;}
-.happenings-news-events .pagination-module__0ZRIHq__paginationContainer{ margin-top: 0;}
-.alumni-overview .alumni_our_tem.alumni_overview{ padding-block: 5rem;}
+.happenings-news-events .pagination-module__0ZRIHq__paginationContainer{ margin-top: 0; }
+.alumni-overview .alumni_our_tem.alumni_overview{ padding-block: 5rem;border-top: .1rem solid var(--color-C0);}
+.blog_listing_right .input-group{ position: absolute; top: 0; display: flex;}
+.valu_addmin{ overflow: hidden;}
+.research-innovation-projects .table-wrapper thead tr th { font: var(--font-16); white-space: nowrap;}
+
+
+  
+.why-glbitm-committees-cells .head_commttesec .font36 { margin-bottom: 3.2rem; }
+.mess_cafeteria .outer .bottom_description { padding-right: 0; }
+.collection_cnt p:last-child{ margin-bottom: 0;}
+.mess_cafeteria .the_collection_grid{ padding-bottom: 2rem;}
+.mess_cafeteria .the_collection_grid { padding-top: 0rem;}
 .media_grid_Bx figure{height: auto;}
 .front_news {display: flex;flex-direction: column;gap: 0;}
 .front_news .news_right {display: contents;}
@@ -988,7 +1006,7 @@
 .road-text.bhshini-main p{ padding-right: 0;}
 .alumni_event h4 { margin-bottom: 2rem; }
 .amatra_title { max-width: 100%; margin-bottom: 3rem; }
-
+.dept_maingrid{grid-template-columns: repeat(1, 1fr); padding-block: 5rem;}
 
  }
 
@@ -1218,6 +1236,23 @@
 .about_menu_bar{ border-bottom: 0px;}
 .cus-tab .tabs ul{ border-bottom: 0;}
 .cus-tab .tabs ul li a{border-bottom: .1rem solid var(--color-92);}
+.cus-tab .tabs ul li a.active{border-bottom: .2rem solid var(--color-92); color: var(--color-89);}
+.accredation_section .acre_slider .navigation_btn{ position: relative;}
+.achivent_bgbox .custom_heading_grid{ display: flex;}
+.research-innovation-iic .amatra_grid{ display: none;}
+.amatra_title h4{ height: auto; font: var(--font-18); line-height: 1.4; margin-bottom: 1.5rem;}
+.res_publication_ttl br{ display: none;}
+.res_publication.innovate-student .res_publication_ttl { margin-top: 0; }
+.media_grid_Bx figure { height: auto; }
+.iic-achivement-img p{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
+.mentor-institute h2{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
+
+.mentor-institute h2 span{ font: var(--font-24); letter-spacing: -.1rem;}
+.alumni_overview .teamX_card .teamX_img img { height: auto; }
+.career_emptitle h4{ font: var(--font-18); font-weight: 500; line-height: 1.4;}
+
+  
+  
 .nss-big-bg {    margin-top: 4rem;}
 .ncc-song-lyrics .ncc-song-pattern img{max-width: 16rem;}
 .grievance .res_publication{padding-top: 0;}
@@ -1310,13 +1345,18 @@
 .gallery_tab{ padding-top: 2rem;}
 .board-of-governors{ padding-top: 4rem;}
 .academic_advisory_board{ padding-top: 4rem;}
+.acx_rgt2 > .acx_list {
+    margin-top: 3rem;
+}
 
 /* the-group */ }
 
 @media (max-width: 575px) {
  .dg-pathshala-video-link table tr td { padding: 1rem 0.6rem 1rem; }
 .facilities_policy { padding-block: 5rem; }
-.facilities_policy.iqac-event.dg-pathshala { padding-block: 3rem 3rem; }
+.why-glbitm-committees-cells .facilities_policy { padding-block:0 5rem;}
+.why-glbitm-committees-cells .head_commttesec{ padding-top: 0;}
+.facilities_policy.iqac-event.dg-pathshala { padding-block: 3rem 3rem;}
 .dg-pathshala h2 { margin-bottom: 0; }
 .dg-pathshala-video-link h2 { margin-bottom: 2rem; }
 .report-grid { grid-template-columns: 100% }
@@ -1344,7 +1384,7 @@
 .library_img ul { grid-template-columns: repeat(1, 1fr); gap: 2rem; padding: 2rem; }
 .library_img ul li { padding: 0; border: 0; }
 .computer-center-galley-grid { grid-template-columns: repeat(1, 1fr); gap: 3rem; }
-.lab_cnt h4{ padding-right: 0; font: var(--font-24); letter-spacing: 0;}
+.lab_cnt h4{ padding-right: 0; font: var(--font-18); letter-spacing: 0; line-height: 1.4;}
 .sterco_accordion_btn{ line-height: 1.4;}
 .courses_btn { justify-content: center; gap: 1rem; display: flex; flex-wrap: wrap; }
 .tp_ov_title h4 { font: var(--font-20); font-weight: 600; }
@@ -1354,7 +1394,7 @@
 .school_ai_grid { grid-template-columns: repeat(1, 1fr); }
 .careerg_imggrd { grid-template-columns: 100%; }
 .fac_policy_list { grid-template-columns:100% }
-.fac_policy_list .fac_policy_right { display: flex; align-items: center; gap: 1rem; margin-top: 0rem; }
+.fac_policy_list .fac_policy_right { display: flex; align-items: center; gap: 1rem; margin-top: 0rem; margin-left: auto; min-width: 3rem; }
 .education-cell-grid { grid-template-columns: repeat(2, 1fr); }
 .value-education-sec2 .inner-iqac-function { padding: 2rem; }
 .confrence_section h2{ margin-bottom:2rem; font: var(--font-24); line-height: 1.2;}
@@ -1367,13 +1407,15 @@
 .fac_policy_list h5{ margin-bottom: 0;}
 .value-education-event h2{ font: var(--font-24);}
 .fac_policy_list { padding:2rem 2rem 1.5rem 2rem; }
-.alumi_ov_hero h3{ font: var(--font-24);}
+.research-innovation-ipr-patents .fac_policy_list { padding:2rem; }
+.alumi_ov_hero h3{ font: var(--font-18); line-height: 1.4;}
 .al_vision_Bx p{ font: var(--font-21); line-height: 1.3;}
 .al_ob_contentsec h3{ font: var(--font-21); line-height: 1.3;}
-.club_grid .club_textbox > h3{ font: var(--font-24); font-weight: 600;}
+.club_grid .club_textbox > h3{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
 .club_soci_bottom h3, .club_soci_bottom h5{ font: var(--font-24); font-weight: 600;}
-.club_soci_bottom { padding-block: 5rem 0; }
-.alumni_evt_meetsec .evt_titlesec > h4, .alumni_evt_meetsec .evt_titlesec > h3 { margin-bottom: 2rem; font: var(--font-20); font-weight: 600;}
+.club_soci_bottom h3{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
+.club_soci_bottom { padding-block: 3rem 0; }
+.alumni_evt_meetsec .evt_titlesec > h4, .alumni_evt_meetsec .evt_titlesec > h3 { margin-bottom: 2rem; font: var(--font-24); font-weight: 600;}
 .alumni_evt_meetsec .evt_titlesec p + p { margin-bottom: 0; }
 .club_soci_bottom { gap: 2rem; }
 .alumni-achivement-cnt blockquote{ font: var(--font-24);}
@@ -1382,9 +1424,9 @@
 .gl_bajaj_grid .club_textbox > h3{ font: var(--font-24); font-weight: 600;}
 .gallery_list { grid-template-columns:1fr; }
 .alumni-achivement h3{ font: var(--font-24); font-weight: 600; line-height: 1.2;}
-.acx_sec h3 { font: var(--font-24); font-weight: 600; }
+.acx_sec h3 { font: var(--font-18); font-weight: 400; line-height: 1.4; }
 .acx_list{ margin-bottom: 4rem;}
-.incu_hig_title h4{ font: var(--font-24); font-weight: 600; }
+.incu_hig_title h4{ font: var(--font-18); font-weight: 400; line-height: 1.4; }
 .inc_high_lft > h4 { margin-bottom: 2rem; }
 .inc_high_grid { gap: 3rem; }
 .oth_ac_lft:before{height: 100%; top: 3.4rem;}
@@ -1417,12 +1459,12 @@
 .sports_facilities_section { margin-top: 2rem; }
 .institute_cnt h5{ font: var(--font-20); font-weight: 600;line-height: 1.4;}
 .gallery_list_section h1{ font: var(--font-24); font-weight: 600;}
-.international_relations_section h3{ font: var(--font-24); font-weight: 600;}
+.international_relations_section h3{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
 .international_relations_section h2 { margin-bottom: 2rem; }
 .inter_relation_grid{ grid-template-columns: repeat(1, 1fr);}
 .lab_lftsec .title48{ font: var(--font-24); font-weight: 600;}
 .lab_rgtswiper h4{ font: var(--font-21); font-weight: 600;}
-.our_cse h4{ font: var(--font-24); font-weight: 600;}
+.our_cse h4{ font: var(--font-18); font-weight: 400;}
 .cou_main_title .title48{ font-weight: 600; font: var(--font-24);}
 .ad_tabsec .ad_pro_list{ flex-wrap: wrap;}
 .faculties_main .faculties_title .title48{ font: var(--font-24); font-weight: 600;}
@@ -1468,6 +1510,12 @@
 .about_menu_bar { top: 8.8rem; }
 .fac_mainpdf .left>h5 { font: var(--font-24); margin-bottom: 2rem;}
 .fac_mainpdf .right>h5 { font: var(--font-24); margin-bottom: 2rem;}
+.fac_policy_list { margin-top: 1rem; display: flex; justify-content: space-between; max-width: 100%; }
+/* .fac_policy_left{ margin-bottom: 1.5rem;} */
+.center_icu_logosec .icu_imgsec {max-width: 100%;}
+.fac_policy_right figure img { margin: 0; }
+.facilities_policy .policy_subgroup:last-child{ margin-bottom: 0;}
+
 .front_news .news_head{display: block;}
 .news_head .news_search{margin-top: 1.5rem;}
 .news_head .news_search {        width: 100%;}
@@ -1511,6 +1559,7 @@
  .post_cumment{ padding: 0.7rem 2rem;}
  .faculties_main .fac_rgt_arrow img{ max-width:6rem;}
  .administration_grid{ grid-template-columns: repeat(1, 1fr);}
+ .fac_policy_left h6{ font: var(--font-18); font-weight: 500;}
 .tsn_rou_box .tr_right {        padding-left: 1.1rem;}
 }
 
@@ -1524,7 +1573,7 @@
 .administration_grid{ gap: 0; padding-block: 3rem 0;}
 .administration_Bx{margin-block:3rem;}
 .administration_Bx:last-child{ margin-block:0rem 0;}
-.fac_policy_list{ display: block;}
+.fac_policy_list{ align-items: center;}
 .fac_policy_right{ display: flex; padding-top: 0rem; align-items: center; gap: 2rem;}
 .distinguished-alumni-grid { grid-template-columns: repeat(1, 1fr); }
 .gallery_list { grid-template-columns: 1fr; }

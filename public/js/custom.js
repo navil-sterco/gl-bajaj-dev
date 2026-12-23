@@ -486,6 +486,21 @@
         900: { slidesPerView: 5 },
       },
     });
+  
+    createSwiper(".three_slide", {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      loop: true,
+      navigation: {
+        nextEl: ".next2",
+        prevEl: ".prev2",
+      },
+      breakpoints: {
+        0: { slidesPerView: 1 },
+        600: { slidesPerView: 2 },
+        900: { slidesPerView: 3 },
+      },
+    });
 
     // createSwiper(".home_placement_student_slider", {
     //   slidesPerView: 3,
