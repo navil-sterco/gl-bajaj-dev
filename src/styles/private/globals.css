@@ -97,8 +97,38 @@ html { font-size: min(0.45454545vw, 10px); scroll-behavior: smooth; }
 /* Use 2545 full container size */
 ul li { list-style: none; }
 a { text-decoration: none; }
-.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.table-responsive table { width: 100%; border-collapse: collapse; min-width: 600px; /* optional */ }
+
+/* .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; }
+.table-responsive table { width: 100%; border-collapse: collapse; min-width: 600px;} */
+
+
+
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+.table-wrapper table thead,
+.table-wrapper table tbody tr {
+    transform: none;
+}
+
+
+
 .btn-loading { display: inline-flex; align-items: center; gap: 8px; }
 .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
 @keyframes spin {

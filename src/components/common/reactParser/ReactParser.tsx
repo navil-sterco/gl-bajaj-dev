@@ -66,7 +66,7 @@ const DOMPURIFY_ALLOWED_TAGS = [
 
 const DOMPURIFY_ALLOWED_ATTR = [
   "class", "id", "src", "alt", "href", "target",
-  "width", "height", "style", "rel", "type",
+  "width", "height", "style", "rel", "type", "colspan",
   "data-src", "data-tab",
   "data-wow-delay", "data-wow-duration", "data-wow-offset", "data-wow-iteration",
   "data-aos", "data-aos-delay", "data-aos-duration", "data-aos-offset",

@@ -785,6 +785,9 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .res_publication .table-wrapper tbody tr td:last-child { word-break: break-all; overflow-wrap: break-word; white-space: normal; }
 .res_publication .table-wrapper tbody tr td { font: var(--font-14); padding: 1.8rem 1.5rem ; }
 .res_publication .table-wrapper thead tr th { font: var(--font-16); }
+
+
+.admissions-refund-policy .res_publication .table-wrapper tbody tr td { white-space: nowrap;}
 .fixed-bottom.mobile-footer { display: none; }
 .drop_down .drop_btn { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
 .submenu { max-height: 0; overflow: hidden; transition: all 0.1s ease-in-out; list-style: none; margin: 0; max-height: 0;  padding: 0 2rem;}
@@ -1101,10 +1104,13 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .home_courses_section .slider_btns { gap: 2.2rem; }
  }
 @media (max-width:991px) {
- .sec_title .title48 { letter-spacing: -1.4px; font: var(--font-28); font-weight: 600; line-height: 1.3; }
+ .sec_title .title48 { letter-spacing: -0.4px; font: var(--font-24); font-weight: 600; line-height: 1.3; }
+ .research_top .sec_title h5{ font: var(--font-21); font-weight: 700;}
+ .sec_title .title48 br{ display: none;}
 .home_research_section .research_group:before { padding-bottom: 111rem; display: none; }
 .home_research_section .research_group:after { z-index: 0; background-size: cover; width: 23.6rem; height: 35.6rem; top: auto; bottom: 0; left: -12rem; }
 .top_header { display: none; }
+.res_publication.grievance-policy{ padding-top: 5rem;}
 .home_banner:before { display: none; }
 .home_rank_award { padding-block: 5rem; }
 .home_placement_top { margin: 0; }
@@ -1112,8 +1118,10 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .home_placement_stats .single_placement h3 { letter-spacing: -1.8px; color: var(--color-white); font: var(--font-36); font-weight: 400; }
 .home_placement_stats .single_placement { padding: 0 0rem 0 4rem; margin-top: 4rem; height: auto; }
 .home_placement_stats .single_placement h3 { display: flex; }
-.home_placement_static_card .top_placed { text-align: left; }
+.home_placement_static_card .top_placed { text-align: left; font: var(--font-21); margin-top: 0rem; font-weight: 700; padding-right: 0;}
 .home_research_section .research_top { display: block; }
+.recruiters { padding: 0 2rem; }
+.code-space-obj ul li:first-child{ word-break: break-all;}
 .home_placement_students { display: block; margin-top: 0; }
 .home_placement_section { padding-block:3.5rem 4.5rem; }
 .department_placement .right{ margin-left: -1rem;}
@@ -1393,7 +1401,7 @@ main { overflow: hidden; }
 .examrules_heading_wrap h4 { margin-bottom: 2rem; }
 .mobile-contact{ padding-bottom: 3rem;}
 .hod_grid{ display: flex; flex-direction: column-reverse;}
-.hod_section { padding-block: 5rem; overflow: hidden; }
+.hod_section { padding-block: 5rem 0; overflow: hidden; }
 .hod_right { margin-top: 0; }
 .hod_left h3{ margin-bottom: 2rem; font: var(--font-28); letter-spacing: 0; font-weight: 600;}
 .hod_left{ padding-top: 3rem;}
@@ -1409,7 +1417,7 @@ main { overflow: hidden; }
 .facility-image-grid .shaping_future_grid { grid-template-columns: repeat(2, 1fr); }
 .res_publica_tblsec{ padding-block: 0 5rem;}
 .publications .res_publica_tblsec:not(:last-of-type) { padding-bottom: 3rem; }
-.res_pub_title h4 { margin-bottom: 3rem; }
+.res_pub_title h4 { margin-bottom: 3rem; font: var(--font-18); line-height: 1.4; font-weight: 500;}
 .ipr-vision .vision_mission_grid { grid-template-columns: 100%; padding-block: 5rem; }
 .ipr-vision { margin-bottom: 5rem; }
 .ipr-patents .table-description{ padding-block:2rem;}
@@ -1529,7 +1537,9 @@ main { overflow: hidden; }
  .right_slider .slider_btns{ width: 7rem;}
  .home_courses_section .slider_btns{bottom: 10rem;}
  .sec_title .title48{ line-height: 1.2;}
-
+.res_publication .res_publication_ttl {
+    margin-bottom: 2.5rem;
+}
 }
 
 
@@ -1541,6 +1551,7 @@ main { overflow: hidden; }
  .grievance .res_publication .res_publication_ttl p:empty{ display: none;}
  .res_publication_ttl h4:empty{ display: none;}
  .grievance .res_publication .res_publication_ttl p{ padding-block:0 2rem; padding-top: 0;}
+  .grievance .res_publication .res_publication_ttl p:last-child{ padding-bottom: 0;}
  .group_counter ul{ grid-template-columns: repeat(1, 1fr); }
 
  }

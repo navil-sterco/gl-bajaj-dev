@@ -4,7 +4,7 @@ import { BASE_URL } from "@/src/config/config";
 import { apiFetch } from "@/src/lib/api"
 import { useQuery } from "@tanstack/react-query"
 import { SkeletonGroup } from "../ui/Skeleton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const slugify = (s: string) =>
@@ -114,6 +114,16 @@ export default function PoliciesDisclosures() {
         tabs.find(([key]) => slugify(key) === tabParam)?.[0] ??
         data?.firstKey ??
         null;
+
+    useEffect(() => {
+        if (!resolvedActiveTab) return;
+
+        const className = `tab-${slugify(resolvedActiveTab)}`;
+        document.body.classList.add(className);
+
+        // runs before the next tab's class is added, and on unmount
+        return () => document.body.classList.remove(className);
+    }, [resolvedActiveTab]);
 
     const handleTabChange = (key: string) => {
         router.replace(`${pathname}?tab=${slugify(key)}`, { scroll: false });
