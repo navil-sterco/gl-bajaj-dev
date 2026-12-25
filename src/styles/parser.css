@@ -1118,7 +1118,7 @@ opacity: 0.65; position:absolute; bottom: 0; left: 0; right: 0; height: 16.4rem;
 .home_placement_stats .single_placement h3 { letter-spacing: -1.8px; color: var(--color-white); font: var(--font-36); font-weight: 400; }
 .home_placement_stats .single_placement { padding: 0 0rem 0 4rem; margin-top: 4rem; height: auto; }
 .home_placement_stats .single_placement h3 { display: flex; }
-.home_placement_static_card .top_placed { text-align: left; font: var(--font-21); margin-top: 0rem; font-weight: 700; padding-right: 0;}
+.home_placement_static_card .top_placed { text-align: left; font: var(--font-21); margin-top: 5rem; font-weight: 700; padding-right: 0;}
 .home_research_section .research_top { display: block; }
 .recruiters { padding: 0 2rem; }
 .code-space-obj ul li:first-child{ word-break: break-all;}
