@@ -743,7 +743,7 @@
 .committees_pdf { padding-top: 0; }
 
 
-.tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(1) .fac_policy_list{ margin-left: 2rem;}
+/* .tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(1) .fac_policy_list{ margin-left: 2rem;} */
 .tab-institutional-policies-governance .facilities_policy .policy_subgroup .fac_policy_list:first-of-type{ margin-left: 0; }
 .tab-institutional-policies-governance .facilities_policy .policy_subgroup .fac_policy_list:nth-child(5){ margin-left: 0; }
 
@@ -751,8 +751,9 @@
 
 .tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(2) .fac_policy_list:nth-child(2){ margin-left: 2rem; }
 /* .tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(2) .fac_policy_list:nth-child(2){ margin-left: 0; } */
-
-
+.tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(1) .fac_policy_list:nth-child(2){ margin-left: 2rem; }
+.tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(1) .fac_policy_list:nth-child(3){ margin-left: 2rem; }
+.tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(1) .fac_policy_list:nth-child(5){ margin-left: 2rem; }
 .tab-institutional-policies-governance .facilities_policy .policy_subgroup:nth-child(3) .fac_policy_list{ margin-left: 2rem; }
 .csr-sec3 .workshop_slider_wrapper { padding-top: 5rem;}
 
@@ -1604,7 +1605,7 @@
 .spfc_swiper .sport_facilities { overflow: hidden; width: 100%; }
 .spfc_swiper .sport_facilities:not(.swiper-initialized) .swiper-wrapper { display: flex; }
 .spfc_swiper .sport_facilities:not(.swiper-initialized) .swiper-slide { flex-shrink: 0; width: 100%; }
-.spfc_swiper .navigation_btn { z-index: 9; }
+.spfc_swiper .navigation_btn { z-index: 9; display: none; }
 .spo_tabs_withswiper { padding-bottom: 10rem; }
 .spo_tabs_withswiper .swiper_prev_custom.swiper-button-lock,
 .spo_tabs_withswiper .swiper_next_custom.swiper-button-lock { display: flex; }
