@@ -924,7 +924,7 @@
     // cse_lab_slider
     createSwiper(".cse_lab_slider", {
       // 3 slides poori aur 4th slide thodi si dikhegi
-      slidesPerView: 1.2, // Mobile ke liye
+      slidesPerView: 1, // Mobile ke liye
       spaceBetween: 20,
       centeredSlides: false, // Left se start karne ke liye false rakhein
       loop: true,

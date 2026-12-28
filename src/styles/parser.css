@@ -434,7 +434,7 @@
 .home_testimonials .left_col .pattern_img { position: absolute; right: calc(100% - 2rem); top: 27.7rem; }
 .home_testimonials .grid .sec_title { margin-left: 19.5rem; margin-right: 1.8rem; }
 .home_testimonials .heading { margin-top: 3rem;}
-.home_testimonials .desc_content { display: flex; margin: 8rem 0 19rem; gap: 8.2rem; margin-left: 19.5rem; }
+.home_testimonials .desc_content { display: flex; margin: 8rem 0 10rem; gap: 8.2rem; margin-left: 19.5rem; }
 .home_testimonials .quote-icon { font-size: 70px; color: #f3c26b; line-height: 0; margin-bottom: 10px; }
 .home_testimonials .desc { margin-top: 2.4rem; font: var(--font-21); line-height: 3rem; color: #333; flex: 1; display: none; }
 .home .home_testimonials .desc { max-height: 18rem; /* min-height: 25rem; */ line-height: 1.4; }
@@ -457,6 +457,11 @@
 .home_testimonials .thumb .designation { font: var(--font-16); margin-top: 0rem; }
 .visionary_message figure > img{ width: 100%;}
 .acre_slider h3{ margin: 0 0 3rem 0rem;}
+
+
+@media (max-width:1536px){
+.home_testimonials .desc_content {  margin: 8rem 0 18rem;}
+}
 
 
 @media (max-width:991px){
@@ -505,6 +510,16 @@
 .hod_grid { display: grid; grid-template-columns: 54% auto; gap: 8.6rem; align-items: flex-start; }
 .hod_left h3 { color: var(--color-64); font: var(--font-36); letter-spacing: -1.8px; margin-bottom: 7.8rem; }
 .hod_left p { padding-right: 6rem; }
+.hod_left p br {
+    display: block;
+    color: inherit;
+    border: 0;
+    border-top: var(--bs-border-width) solid;
+    opacity: .25;
+    margin: 1rem 0;
+}
+
+
 .hod_details { margin-top: 8rem; padding-top: 6rem; position: relative; }
 .hod_details::before { background-color: #D2AB67; height: 1px; width: 50%; position: absolute; content: ""; top: 0; left: 0; }
 .hod_right { margin-top: 3rem; position: relative; }

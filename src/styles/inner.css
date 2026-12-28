@@ -602,7 +602,7 @@
 .message_details figure { text-align: center; }
 .message_details figure img { margin: 0 auto; }
 .message_details h5 { font: var(--font-16); font-weight: 700; margin-bottom: 2rem; }
-.message_cnt h3 { color: var(--color-92); font: var(--font-48); letter-spacing: -0.24rem; margin-bottom: 4rem; font-weight: 400; padding-block: 2rem 0; margin-bottom: 0; }
+.message_cnt h3 { color: var(--color-92); font: var(--font-36); letter-spacing: -0.14rem; margin-bottom: 4rem; font-weight: 400; padding-block: 2rem 0; margin-bottom: 0; }
 .message_cnt .inspiration_details::before { max-width: 33.3rem; }
 /* ==============Faculty page Start============= */
 .administration_section.messages_section { padding-block: 5rem 12rem; background-color: var(--color-white); }
@@ -663,6 +663,8 @@
      /* padding-top: 7.2rem;  */
     }
 .about_section h2 { color: var(--color-92); font: var(--font-36); letter-spacing: -0.18rem; padding-right: 7rem; }
+.about-us-about-glbitm-overview-page .about_section h2{ margin-bottom: 5rem;}
+.about-us-about-glbitm-overview-page .the_institute_grid{ padding-left: 1rem;}
 .about_section { padding-block: 5rem; }
 .institute_cnt h3 { color: var(--color-64); font: var(--font-24); font-weight: 700; padding-block: 0 2rem; }
 .institute_cnt { padding-right: 3rem; }
@@ -1414,7 +1416,7 @@
 }
 
 .ats_thumbsec .swiper_thumbox img { object-fit: cover; transition: 0.3s; }
-.ats_thumbsec .swiper-slide-thumb-active img { transform: translateY(-6px); padding: 0.5rem; background-color: var(--color-white); box-shadow: 0px 1px 11px #00000047; transform: scale(1.32); -webkit-transform: scale(1.32); transform-origin: top center; }
+.ats_thumbsec .swiper-slide-thumb-active img { transform: translateY(-6px); padding: 0.5rem; background-color: var(--color-white); box-shadow: 0px 1px 11px #00000047; transform: scale(1.18); -webkit-transform: scale(1.18); transform-origin: top center; }
 .ats_thumbsec .swiper-slide-thumb-active .thu_info { opacity: 0; }
 .tp_faq_main { padding-bottom: 10rem; }
 .tp_accbox h5 { color: var(--color-black); padding-bottom: 3.8rem; }
@@ -1698,7 +1700,8 @@
 .dg-pathshala h2 { font: var(--font-36); color: var(--color-92); letter-spacing: -1.8px; }
 .digital-pathshala-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.3rem 2rem; margin-inline: -1.5rem; }
 
-
+.student-corner-student-welfare .iqac-event .fac_mainpdf .fac_policy_list{ flex-direction: row; align-items: center;}
+.student-corner-student-welfare .iqac-event .fac_mainpdf .fac_policy_list .fac_policy_right{ margin-top: 0;}
 .quality-initiatives-page .digital-pathshala-grid{grid-template-columns: repeat(3, 1fr); gap: 3rem;}
 
 .digital-patsala { position: relative; cursor: pointer; }
@@ -1759,7 +1762,7 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .iqac-goal h2 { color: var(--color-white); }
 .iqac-goal p { color: var(--color-white); margin-bottom: 1.4rem; }
 .iqac-mission-vission h2 { margin-bottom: 4rem; }
-.strategies { padding-top: 10rem; }
+.strategies { padding-top: 2rem; }
 .strategies-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 .strategies-box:first-of-type { background-color: transparent; align-content: center; }
 .strategies-box:first-of-type h2 { margin-bottom: 4rem; }
@@ -2378,6 +2381,12 @@ section.facilities_policy.iqac-event.institutional-distinctiveness { padding-bot
 .exam_pdf_tite h4 { font: var(--font-21); margin-bottom: 4rem; font-weight: bold; }
 .anti_ragging_content h5 { margin-bottom: 1rem; font-weight: 600; }
 .academics-anti-ragging .anti_ragging_section{ margin-bottom: 0;}
+
+.anti_ragging_content ul{ padding-left: 2rem; padding-top: 1rem;}
+
+
+
+
 /* ============= student-Research ========= */
 .top-student-research .tp_ov_pattern { padding-top: 3rem ; }
 .projects-table { padding-bottom:10rem; padding-top: 0; }
@@ -2569,9 +2578,9 @@ section.table-description.project-gallery-top { padding-bottom: 0; }
 .admission_fee_structure .table-wrapper th, .admission_fee_structure .table-wrapper td { padding: 18px 15px; }
 .admission_fee_structure .table-wrapper { box-shadow: none; }
 .admission_fee_structure .table-wrapper { padding-block: 5rem; }
-.iqac-mission-vission { padding-block: 10rem; }
+.iqac-mission-vission { padding-block:5rem 10rem; }
 .bhashini_cont ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; }
-
+.inner-iqac-function-Cnt ul{padding-left: 2rem;}
 .why-glbitm-at-a-glance .bhashini_cont ul { grid-template-columns: repeat(3, 1fr);}
 .bhashini_cont li { color: var(--color-black); font: var(--font-18); font-weight: 600; border-bottom: 1px solid rgba(192, 133, 82, 0.5); padding-bottom: 2.5rem; }
 .regular_process_section { padding-block: 10rem 5rem; }

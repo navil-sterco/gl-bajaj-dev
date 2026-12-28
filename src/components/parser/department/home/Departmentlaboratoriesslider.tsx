@@ -25,7 +25,7 @@ export default function DepartmentLaboratoriesSlider({ labs, pageName }: Props) 
   return (
     <Swiper
       modules={[Navigation]}
-      slidesPerView={1.2}
+      slidesPerView={1}
       spaceBetween={20}
       loop={true}
       breakpoints={{
