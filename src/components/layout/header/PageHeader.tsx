@@ -1,6 +1,6 @@
  "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import NavLinks from './NavLinks';
 import { buildBreadcrumbs, type CustomTabs } from '@/src/lib/buildBreadcrumbs';
 import TruncatedBreadcrumbs from './TruncatedBreadcrumbs';
@@ -40,6 +40,17 @@ export default function PageHeader({
   const totalLength = currentPageTitle ? breadcrumbs?.length - 1 : breadcrumbs?.length - 2;
 
   const cleanBreadcrumbs = (breadcrumbs ?? []).filter(Boolean);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <>
