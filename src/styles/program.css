@@ -623,7 +623,13 @@ button.toggle-btn { background-color: var(--color-white); border: none; padding:
     .institute_faq_section .col-lg-9{ width: 100%;}
     .institute_faq_section { padding:5rem 0; }
     .bottom_menus { display: none; width: 100%; }
-    .bottom_menus.mobile_menu_open { display: block; }
+    .bottom_menus.mobile_menu_open {
+        display: block;
+        max-height: calc(100dvh - 23rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
     .bottom_menus .container-fluid { padding-inline: 1.5rem; }
     .bottom_menus .inner_nav {
         display: block;
