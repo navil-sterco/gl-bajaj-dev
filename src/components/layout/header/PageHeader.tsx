@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import NavLinks from './NavLinks';
 import { buildBreadcrumbs, type CustomTabs } from '@/src/lib/buildBreadcrumbs';
 import TruncatedBreadcrumbs from './TruncatedBreadcrumbs';
+import { useBodyScrollLock } from "@/src/hooks/useBodyScrollLock";
 
 interface PageHeaderTab {
   slug: string;
@@ -41,16 +42,7 @@ export default function PageHeader({
 
   const cleanBreadcrumbs = (breadcrumbs ?? []).filter(Boolean);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [mobileMenuOpen]);
+  useBodyScrollLock(mobileMenuOpen);
 
   return (
     <>
