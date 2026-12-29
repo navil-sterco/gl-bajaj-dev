@@ -6,6 +6,7 @@ import { API_URL, APPLY_NOW, BASE_URL } from "@/src/config/config";
 import Link from "next/link";
 import CourseSearch from "../../parser/CourseSearch";
 import { generateSlug } from "@/src/lib/generateSlug";
+import { useBodyScrollLock } from "@/src/hooks/useBodyScrollLock";
 
 interface MenuItem {
     type?: string;
@@ -141,6 +142,8 @@ export default function MobileMenu() {
     const [loading, setLoading] = useState<Partial<Record<ModalKey, boolean>>>({});
 
     const [isMobile, setIsMobile] = useState(false);
+
+    useBodyScrollLock(isMobile && activeModal !== null);
 
     useEffect(() => {
         const check = () => setIsMobile(window.innerWidth < 991);
