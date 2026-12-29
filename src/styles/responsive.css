@@ -824,7 +824,8 @@
 .dep_projects .dep_project_grid{display:block;}
 .dep_projects:after{z-index: 0; opacity:0.2;}
 
-.custom_heading_grid .title2{ font: var(--font-30); letter-spacing: -1.4px;}
+.custom_heading_grid .title2{ font: var(--font-24);
+        letter-spacing: -.4px; font-weight: 600;}
 .left_section .right a{ margin: 2rem 0; display: block;}
 .center_icu_logosec .icu_imgsec{max-width: 22rem;}
 .cse_research_main .resach_bgbox:before{padding-bottom: 90rem;}
@@ -1503,7 +1504,7 @@
 .lab_lftsec .title48{ font: var(--font-24); font-weight: 600;}
 .faculties_main .faculties_title .title48{ font: var(--font-24); font-weight: 600;}
 .our_cse h4{ font: var(--font-18); font-weight: 400; line-height: 1.4;}
-.home_placement_left .sec_title .title48{ font: var(--font-24); font-weight: 600; letter-spacing: 0;}
+.home_placement_left .sec_title .title48{ font: var(--font-21); font-weight: 600; letter-spacing: 0;}
 .cse_course_info{ gap: 2rem;}
 .achivent_bgbox .title48{ font: var(--font-24); font-weight: 600; margin-bottom: 1rem;}
 .related_story_grid { grid-template-columns: repeat(1, 1fr);}
