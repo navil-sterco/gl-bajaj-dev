@@ -3,13 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   serverExternalPackages: ["isomorphic-dompurify", "jsdom"],
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
-      { protocol: "https", hostname: "**" },
-      { protocol: "http", hostname: "**" },
-      { protocol: 'https', hostname: 'img.youtube.com' },
+      { protocol: "https", hostname: "glbitm.project-demo.in" },
+      { protocol: "https", hostname: "project-demo.in" },
+      { protocol: "https", hostname: "www.glbitm.org" },
+      { protocol: "https", hostname: "img.youtube.com" },
     ],
-    unoptimized: true,  
-    // domains is deprecated, remotePatterns above covers it
   },
 
   async headers() { 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -112,6 +112,31 @@ function SliderCaption({ slide }: { slide: any }) {
   );
 }
 
+function BannerPicture({ slide, isFirst }: { slide: any; isFirst: boolean }) {
+  const common = {
+    alt: slide.heading || "banner image",
+    width: 2545,
+    height: 1100,
+    sizes: "100vw",
+    loading: isFirst ? ("eager" as const) : ("lazy" as const),
+    fetchPriority: isFirst ? ("high" as const) : ("auto" as const),
+  };
+  const { props: img } = getImageProps({ ...common, src: slide.image });
+  const desktop = slide.desktopSrc
+    ? getImageProps({ ...common, src: slide.desktopSrc }).props
+    : null;
+
+  return (
+    <picture>
+      {desktop && (
+        <source media="(min-width:992px)" srcSet={desktop.srcSet || desktop.src} sizes="100vw" />
+      )}
+      <img {...img} alt={common.alt} className="relative object-cover object-center w-100"
+        style={{ maxWidth: "100%", height: "auto" }} />
+    </picture>
+  );
+}
+
 function HeroVideoSlide({
   slide,
   index,
@@ -145,10 +170,10 @@ function HeroVideoSlide({
           src={slide.thumbnail_image}
           alt={slide.title || "Banner"}
           fill
-          priority={index === 0}
+          preload={index === 0}
           sizes="100vw"
           className={`object-cover ${shouldRenderIframe ? "home_banner_video_poster--hidden" : ""}`}
-          fetchPriority="high"
+          fetchPriority={index === 0 ? "high" : "auto"}
         />
       ) : (
         <div className="home_banner_video_placeholder" aria-hidden="true" />
@@ -200,18 +225,7 @@ export default function HeroBanner({ data }: { data: any }) {
           <SwiperSlide key={index}>
             {!slide?.video_link ? (
               <>
-                <picture>
-                  <source media="(min-width:992px)" srcSet={slide.desktopSrc} />
-                  <Image
-                    src={slide.image}
-                    alt={slide.heading || "banner image"}
-                    width={2545}
-                    height={1100}
-                    priority={index === 0}
-                    className="relative object-cover object-center w-100"
-                    style={{ maxWidth: "100%", height: "auto" }}
-                  />
-                </picture>
+                <BannerPicture slide={slide} isFirst={index === 0} />
 
                 {(slide?.title || slide?.sub_title) && (
                   <SliderCaption slide={slide} />

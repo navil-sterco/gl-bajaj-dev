@@ -5,7 +5,7 @@ type ApiFetchOptions = Omit<RequestInit, "cache"> & {
   cache?: "no-store" | "force-cache" | "default";
 };
 
-const DEFAULT_REVALIDATE = Number(REVALIDATE ?? 120);
+const DEFAULT_REVALIDATE = Number(REVALIDATE || 120);
 
 export async function apiFetch(
   endpoint: string,

@@ -2,43 +2,50 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { API_URL } from './config/config';
 
-export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+const TTL = 5 * 60 * 1000;
+const redirectCache = new Map<string, { url: string | null; expires: number }>();
 
-  const slug = pathname.replace(/^\/+/, '');
+async function findRedirect(slug: string): Promise<string | null> {
+  const hit = redirectCache.get(slug);
+  if (hit && hit.expires > Date.now()) return hit.url;
 
-  if(!slug){
-    return NextResponse.next();
-  }
- 
-  try{
-    const apiUrl = `${API_URL}redirect/${slug}`;
-
-    const res = await fetch(apiUrl, {
-      cache: 'no-store',
+  try {
+    const res = await fetch(`${API_URL}redirect/${slug}`, {
+      signal: AbortSignal.timeout(2000),
     });
-    
-    if (res.ok) {
-      const json = await res.json();
+    if (!res.ok && res.status !== 404) return null;
 
-      if (json?.success && json?.data?.new_url) {
-        const newUrl = json.data.new_url as string;
+    const json = res.ok ? await res.json() : null;
+    const url: string | null = (json?.success && json?.data?.new_url) || null;
 
-        const redirectUrl = new URL(`/${newUrl.replace(/^\/+/, '')}`, request.url);
-
-        if (redirectUrl.pathname !== pathname) {
-          return NextResponse.redirect(redirectUrl, 301);
-        }
-      }
-    }
-
+    if (redirectCache.size >= 5000) redirectCache.clear();
+    redirectCache.set(slug, { url, expires: Date.now() + TTL });
+    return url;
   } catch (err) {
     console.error('Redirect API error:', err);
+    return null;
+  }
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const slug = pathname.replace(/^\/+/, '');
+
+  if (!slug) return NextResponse.next();
+
+  const newUrl = await findRedirect(slug);
+  if (newUrl) {
+    const redirectUrl = new URL(`/${newUrl.replace(/^\/+/, '')}`, request.url);
+    if (redirectUrl.pathname !== pathname) {
+      return NextResponse.redirect(redirectUrl, 301);
+    }
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico).*)'],
+  matcher: [
+    '/((?!_next|api/|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|woff2?|ttf|mp4|xml|txt)$).*)',
+  ],
 };

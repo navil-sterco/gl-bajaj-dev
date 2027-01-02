@@ -8,7 +8,7 @@ type Notification = {
 
 async function getNotifications(): Promise<Notification[]> {
   const { data, error } = await apiFetch(`notifications`);
-  if (error) throw new Error(error);
+  if (error) return [];
   return data?.notifications ?? [];
 }
 
